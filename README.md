@@ -1,0 +1,24 @@
+# Anime Video Pipeline (Steven)
+
+Kho code + tài liệu cho pipeline video AI local (molab/Kaggle) và rig nhân vật anime.
+Tài khoản Muse khác clone repo này là đọc được toàn bộ đồ nghề.
+
+## Nội dung chính
+- `small_model_molab_test/` — LTX-Video 2B distilled: script test, `ltx_studio/ltx_studio.py` (studio một nút cho molab), LOG.md, VERSIONS.md
+- `pih3_portable/` — gói pi-H3 portable (install + queue resume/log)
+- `anisora_molab/`, `ltx25_molab/` — script/notebook AniSora, LTX-2.5
+- `molab_handoff_build/` — gói bàn giao model molab
+- `kaggle_t4_video_plan/`, `gpu_cloud_survey/`, `model_alternatives_research/` — nghiên cứu GPU dự phòng và model thay thế
+- `anime_fight_rig/`, `hybrid_pilot/`, `part_editor/`, `anime_code_and_parts/` — rig nhân vật, pilot hybrid, tool chỉnh bộ phận
+- `custom-skills/` — skill tự đóng gói (video keyframe khóa, VRoid 2.5D, ...)
+- Các thư mục `*_research/` còn lại — nghiên cứu Kimodo, Mazat, UniMate, ThreadFit, FreeVideo...
+
+## Không có trong repo
+- Model weights (script tự tải từ Hugging Face khi chạy)
+- Clip mp4, ảnh khóa lớn, asset 3D (giữ ở kho riêng)
+- Token/khóa bí mật
+
+## Quy ước
+- Mỗi project có `LOG.md` ghi từng bước tạo và lỗi gặp phải.
+- Clip đặt tên `vNN_mota` trong `clips/`, ghi vào `VERSIONS.md`.
+- Render luôn báo fps, seed, độ phân giải, thời gian render.

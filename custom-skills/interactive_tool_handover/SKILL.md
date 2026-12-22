@@ -1,0 +1,63 @@
+# Interactive Tool Handover
+
+## Inventory what must survive the edit
+
+- Use this method whenever you build or change a tool the user operates by hand, such as a scene or character editor, a render studio, a notebook interface or a Space with controls.
+
+- List the existing features before editing, including the ones the current request does not touch. A feature lost in an unrelated edit is a new break, not progress.
+
+- Record the assets and data the user supplied, such as motion clips, images or presets, and confirm the tool actually offers and uses them. A placeholder movement or a built-in substitute is not the supplied asset.
+
+- Snapshot every configuration, scene or layout the user saved by hand, with its exact values, before changing the tool. Compare against that snapshot after the edit and restore it unchanged unless the user asked to change it.
+
+- Note the layout constraints the user set, such as one screen with no scrolling, controls on one side and the result on the other, phone use, or a default value. Treat each one as a requirement to verify, not a preference to approximate.
+
+## Build for live use
+
+- Put preview and editing on the same surface when the user adjusts positions, timing or options by hand. Making the user render or export just to see a change hides exactly the errors they are trying to fix.
+
+- Keep the controls the user asked for visible with plain labels and the defaults they set. Do not add headings, helper lines or extra buttons they asked to remove, and do not bury a basic option behind a tab they did not ask for.
+
+- Split long notebook or studio code into small, clearly named files that the visible cells or controls only call. A single long cell or file is where edits silently break unrelated controls.
+
+## Exercise it yourself before handover
+
+- Run the finished tool live yourself before saying it is ready. A builder report, a code read or a page that merely loads does not prove the controls work.
+
+- Press play and watch the whole sequence, not just the first moment. Check that subjects actually move, in the intended direction and order, with a normal pose and head and limb orientation at full size.
+
+- Work the editing path the way the user will. Add, remove and reorder segments or items, switch subject or scene while an item is selected and then edit, and confirm the edit lands on the selected subject only.
+
+- Save, reload and reopen the tool, then check the saved state and the user snapshot from the inventory are still intact. A save indicator is not proof the data persisted.
+
+- Try the extremes the controls allow, such as smallest and largest scale, nearest and farthest position, and empty or single item states. Edge states are where labels overlap, values slide sideways and empty lists show a phantom item.
+
+- Check the layout at the real viewport, including a phone-sized one when the user works on a phone. Confirm there is no scrolling where none was wanted and no control is cut off or pushed below the fold.
+
+- Exercise file input with a real file of the type and size the user will supply, through the exact path they will use. An upload control that renders is not proof the uploaded file reaches the code that consumes it, and session state after a pause or reload is where that path breaks.
+
+- After removing a feature the user asked to drop, verify the remaining path works on its own and no stale control, label or error message still refers to the removed feature. A half-removed feature leaves the user hitting errors from code they asked to delete.
+
+- Fix every break you find and rerun the failing path before handover.
+
+## Hand over with what you actually checked
+
+- Say which paths you exercised live, such as play, segment editing, save and reload, and which you did not test. Never claim a thorough test on the strength of a subagent or builder claim alone.
+
+- Show the live state with a screenshot or short recording when the result is visual. The user judges position, scale and pose from the picture, not from a description of them.
+
+- Name any remaining flaw and the next fix in the same message. A known bug reported by you costs a sentence, and the same bug found by the user costs trust in every earlier claim.
+
+## Available connectors
+
+- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
+
+- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+
+## Alternatives for better results
+
+- Keep a short regression checklist in the project and rerun it after every edit, adding each break the user catches as a permanent line. The checklist grows from real failures instead of guesses.
+
+- Keep the previous working version reachable until the new one passes its live check, so a regressing edit can be rolled back instead of repaired under pressure.
+
+- Record a scripted smoke run for controls that can be driven automatically, and reserve manual checking for pose, layout and other visual judgments.

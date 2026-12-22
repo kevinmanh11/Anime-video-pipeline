@@ -1,0 +1,8 @@
+name: interactive_tool_handover
+title: Interactive Tool Handover
+description: Build or edit an interactive tool, editor or studio interface and hand it over only after exercising it live, with existing features, supplied assets and saved configurations intact.
+category: Creation
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active

@@ -1,0 +1,17 @@
+# VERSIONS
+- v01_ltx2b_8step: LTX-Video 2B base, 8 step, guidance 1, 832x480, 121 frame, 24fps, seed 42, render 3.2 giây trên RTX PRO 6000, peak VRAM 17.3GB. QC khoảng 2/10, nhân vật tan từ giữa clip, không dùng được.
+- v02_ltx2b_30step: LTX-Video 2B base, 30 step, guidance 3, 832x480, 121 frame, 24fps, seed 42, render 10.5 giây trên RTX PRO 6000, peak VRAM 17.3GB. QC khoảng 5.5/10, dùng tạm nếu cắt khoảng 1 giây cuối tan hình.
+- v03_ltx2b_distilled_8step: distilled 0.9.8, timesteps tùy chỉnh, 832x480, 121 frame, 24fps, seed 42, render 3.8 giây, peak VRAM 18.9GB. QC khoảng 0.5/10, vỡ mosaic, lỗi đường chạy timesteps.
+- v04_ltx2b_distilled_8step_default: distilled 0.9.8, 8 step mặc định scheduler, guidance 1, 832x480, 121 frame, 24fps, seed 42, render 3.9 giây, peak VRAM 18.9GB. QC khoảng 6.5/10, giữ nhân vật suốt clip, kiếm mỏng dần, giáp đơn giản hóa.
+- v05_ltx2b_distilled_fp16_noencoder: distilled 8 step FP16 + xả T5 encoder, 832x480/121f/24fps/seed42, render 3.4s, peak VRAM 9.4GB, ~6.5/10. Vừa T4 16GB nếu mã hóa prompt tuần tự/trước.
+- v06_ltx2b_distilled_fp16_960x544: như v05 nâng 960x544, 121f/24fps/seed42, render 4.4s, peak VRAM 9.8GB, ~6/10 nét hơn nhưng trôi sash/kiếm đôi.
+- v08_ltx2b_distilled_fp16_960_guidance3: guidance3+negative, 960x544/121f/24fps/seed42, render 6.6s, peak 9.8GB, ~6.5/10 bám prompt hơn chút, sash vẫn trôi.
+- v09_ltx2b_distilled_fp16_960_singleaction: prompt một hành động guidance1, render 4.1s, peak 9.8GB, ~5.5/10 kiếm biến thành gậy.
+- v10_ltx2b_distilled_fp16_960_flf — khóa đầu-cuối frame 0/120 strength 1.0, 960x544, 121 frame, 24fps, seed 42, render 4,6 giây, peak 9,8GB, ~7/10, hết sash đỏ, còn lỗi kiếm mờ frame 30 và tay dính frame 60.
+- v11_ltx2b_distilled_fp16_960_counter — đoạn 2 phản đòn khóa đầu-cuối, 960x544, 121 frame, 24fps, seed 43, render 4,7 giây, peak 9,8GB, ~4,5/10, giữa đoạn bay treo + tường bụi.
+- v12_duel_10s_hanh_dong_manh — ghép v10+v11, 241 frame, 10,04 giây, 24fps, 960x544, seed 42+43, render tổng 9,3 giây, ~5,5/10.
+- v13_ltx2b_distilled_fp16_1152_flf — 1152x640 khóa đầu-cuối, 24fps, seed 42, render 8,0 giây, peak 9,8GB, ~7,5/10, kiếm cứng mặt nét hơn v10.
+- v14_ltx2b_distilled_fp16_multiscale_1152 — multi-scale, render 13,5 giây, peak 10,3GB, hỏng nhiễu toàn bộ, không dùng.
+- v16_ltx2b_distilled_fp16_1152_sparks — prompt nhấn tia lửa seed 44, render 8,0 giây, tệ hơn v13, không dùng.
+- v17_ltx2b_1152_sparks_composite — v13 + tia lửa ghép code, 1152x640, 24fps, seed 42.
+- v18_ltx2b_distilled_fp16_1152_nosparks — hỏng giữa clip (mặt cam khổng lồ), không dùng.

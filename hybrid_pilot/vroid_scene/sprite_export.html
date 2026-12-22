@@ -1,0 +1,135 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/","@pixiv/three-vrm":"./node_modules/@pixiv/three-vrm/lib/three-vrm.module.js"}}</script>
+</head><body><script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { VRMLoaderPlugin } from '@pixiv/three-vrm';
+
+// Xuất sprite mocap UAL cho tool chỉnh vị trí: 1 nhân vật, nhiều action,
+// nền trong suốt thật (alpha), camera cố định. Khung 720x960 (2x ô 360x480).
+const CHAR = new URLSearchParams(location.search).get('char') || 'minh';
+const W = 720, H = 960;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: true });
+renderer.setSize(W, H);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.setClearColor(0x000000, 0);
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 100);
+camera.position.set(0, 1.02, 3.8);
+camera.lookAt(0, 0.92, 0);
+scene.add(new THREE.HemisphereLight(0xffe6c4, 0x3a2818, 1.15));
+const key = new THREE.DirectionalLight(0xffd9a0, 2.2); key.position.set(3, 5, 4); scene.add(key);
+const warm = new THREE.PointLight(0xffb36b, 18, 12); warm.position.set(0, 2.6, 1.5); scene.add(warm);
+
+const loader = new GLTFLoader(); loader.register(p => new VRMLoaderPlugin(p));
+const VRM = '/anime_fight_rig/assets/vrm_swordswoman/swordswoman_white_rigged.vrm';
+const CAST = {
+  linh: { file: VRM, hairTint: null, topTint: 0x9fd8d2 },
+  hanh: { file: VRM, hairTint: 0xe88ca0, topTint: 0xf2c14e },
+  minh: { file: '/hybrid_pilot/cast_vrm/vroid_base_male.vrm', hairTint: 0x6b4a2f, topTint: 0x5a6f9e },
+};
+async function loadChar() {
+  const cfg = CAST[CHAR];
+  const gltf = await loader.loadAsync(cfg.file);
+  const vrm = gltf.userData.vrm;
+  vrm.scene.traverse(o => {
+    if (o.name && /sword/i.test(o.name)) o.visible = false;
+    if (o.isMesh) o.frustumCulled = false;
+    if (o.material) {
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      for (const m of mats) {
+        if (cfg.hairTint && /hair/i.test(m.name || '') && m.color) m.color.set(cfg.hairTint);
+        if (cfg.topTint && /Tops|AccessoryNeck/i.test(m.name || '') && m.color) m.color.set(cfg.topTint);
+      }
+    }
+  });
+  scene.add(vrm.scene);
+  return vrm;
+}
+
+const UAL_MAP = { pelvis:'hips',spine_01:'spine',spine_02:'chest',spine_03:'upperChest',neck_01:'neck',Head:'head',
+ clavicle_l:'leftShoulder',upperarm_l:'leftUpperArm',lowerarm_l:'leftLowerArm',hand_l:'leftHand',
+ clavicle_r:'rightShoulder',upperarm_r:'rightUpperArm',lowerarm_r:'rightLowerArm',hand_r:'rightHand',
+ thigh_l:'leftUpperLeg',calf_l:'leftLowerLeg',foot_l:'leftFoot',ball_l:'leftToes',
+ thigh_r:'rightUpperLeg',calf_r:'rightLowerLeg',foot_r:'rightFoot',ball_r:'rightToes',thumb_01_l:'leftThumbMetacarpal',thumb_02_l:'leftThumbProximal',thumb_03_l:'leftThumbDistal',index_01_l:'leftIndexProximal',index_02_l:'leftIndexIntermediate',index_03_l:'leftIndexDistal',middle_01_l:'leftMiddleProximal',middle_02_l:'leftMiddleIntermediate',middle_03_l:'leftMiddleDistal',ring_01_l:'leftRingProximal',ring_02_l:'leftRingIntermediate',ring_03_l:'leftRingDistal',pinky_01_l:'leftLittleProximal',pinky_02_l:'leftLittleIntermediate',pinky_03_l:'leftLittleDistal',thumb_01_r:'rightThumbMetacarpal',thumb_02_r:'rightThumbProximal',thumb_03_r:'rightThumbDistal',index_01_r:'rightIndexProximal',index_02_r:'rightIndexIntermediate',index_03_r:'rightIndexDistal',middle_01_r:'rightMiddleProximal',middle_02_r:'rightMiddleIntermediate',middle_03_r:'rightMiddleDistal',ring_01_r:'rightRingProximal',ring_02_r:'rightRingIntermediate',ring_03_r:'rightRingDistal',pinky_01_r:'rightLittleProximal',pinky_02_r:'rightLittleIntermediate',pinky_03_r:'rightLittleDistal' };
+
+let vrm = null, ual = null, mixer = null, currentAction = null;
+function retarget(clipName) {
+  const clip = THREE.AnimationClip.findByName(ual.animations, clipName);
+  if (!clip) throw new Error('no clip ' + clipName);
+  const asset = ual.scene; asset.updateMatrixWorld(true);
+  const tracks = []; const restInv = new THREE.Quaternion(), parentRest = new THREE.Quaternion(), q = new THREE.Quaternion();
+  // LỖI bản xuất trước: pelvis local của UAL là [x=ngang, y=tiến/lùi, z=CAO]
+  // (Blender Z-up, node root xoay về Y-up). Code cũ lấy y làm chiều cao nhân
+  // vrmHipsY/0.05 (~17x) nên idle/nhảy/ngồi/chém bị đẩy cụt khỏi khung,
+  // đấm tụt xuống đất, ngồi biến mất. Đúng: cao = z, hệ số theo chiều cao
+  // hông thế giới của pelvis so với hông VRM.
+  const hipsNode = asset.getObjectByName('pelvis');
+  const motionHipsY = hipsNode.getWorldPosition(new THREE.Vector3()).y;
+  const vrmHipsY = vrm.humanoid.getNormalizedBoneNode('hips').getWorldPosition(new THREE.Vector3()).y;
+  const sc = vrmHipsY / motionHipsY;
+  for (const track of clip.tracks) {
+    const [nodeName, prop] = track.name.split('.');
+    const vrmBone = UAL_MAP[nodeName]; if (!vrmBone) continue;
+    const node = asset.getObjectByName(nodeName); if (!node) continue;
+    const vrmNode = vrm.humanoid.getNormalizedBoneNode(vrmBone); if (!vrmNode) continue;
+    if (track instanceof THREE.QuaternionKeyframeTrack) {
+      node.getWorldQuaternion(restInv).invert();
+      node.parent.getWorldQuaternion(parentRest);
+      const vals = new Float32Array(track.values.length);
+      for (let i = 0; i < track.values.length; i += 4) {
+        q.fromArray(track.values, i);
+        q.premultiply(parentRest).multiply(restInv);
+        if (vrm.meta?.metaVersion === '0') { q.x *= -1; q.z *= -1; }
+        q.toArray(vals, i);
+      }
+      tracks.push(new THREE.QuaternionKeyframeTrack(vrmNode.name + '.quaternion', track.times, vals));
+    } else if (prop === 'position' && nodeName === 'pelvis') {
+      const vals = new Float32Array(track.values.length);
+      for (let i = 0; i < track.values.length; i += 3) {
+        vals[i] = track.values[i] * sc;       // lắc ngang nhỏ theo mocap
+        vals[i + 1] = track.values[i + 2] * sc; // z local = chiều cao hông
+        vals[i + 2] = 0;                        // bỏ root motion tiến/lùi (tại chỗ)
+      }
+      tracks.push(new THREE.VectorKeyframeTrack(vrmNode.name + '.position', track.times, vals));
+    }
+  }
+  return new THREE.AnimationClip(clipName, clip.duration, tracks);
+}
+
+window.ready = (async () => {
+  vrm = await loadChar();
+  ual = await new GLTFLoader().loadAsync('/hybrid_pilot/mocap_ual/mocap/goc/UAL1_Standard.glb');
+  mixer = new THREE.AnimationMixer(vrm.scene);
+  window.__ready = true;
+})();
+
+// Trả về {duration, frames:[dataURL...]} cho một action tại các thời điểm cho trước.
+// rotY: hướng nhân vật (Math.PI = mặt về camera như bản cutout cũ).
+window.exportAction = (clipName, times, rotY) => {
+  if (currentAction) { currentAction.stop(); mixer.uncacheClip(currentAction.getClip()); }
+  const clip = retarget(clipName);
+  currentAction = mixer.clipAction(clip);
+  currentAction.play();
+  vrm.scene.rotation.y = rotY;
+  vrm.scene.position.set(0, 0, 0);
+  vrm.scene.scale.setScalar(1);
+  const frames = times.map(t => {
+    mixer.setTime(t);
+    // Bù đầu cúi mocap như v10 (pitch cộng dồn spine/chest/neck/head).
+    for (const bn of ['spine', 'chest', 'neck', 'head']) {
+      const b = vrm.humanoid.getNormalizedBoneNode(bn);
+      b.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0.16, 0, 0)));
+    }
+    vrm.humanoid.update(); vrm.expressionManager?.update();
+    renderer.render(scene, camera);
+    return renderer.domElement.toDataURL('image/png');
+  });
+  return { duration: clip.duration, frames };
+};
+window.clipDuration = (clipName) => {
+  const clip = THREE.AnimationClip.findByName(ual.animations, clipName);
+  return clip ? clip.duration : null;
+};
+</script></body></html>

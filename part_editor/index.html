@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tool chỉnh vị trí bộ phận nhân vật</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;background:#14181f;color:#e8ecf2;display:flex;gap:12px;padding:12px;box-sizing:border-box}
+  #stage{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px}
+  canvas{background:repeating-conic-gradient(#1d232e 0 25%,#232a36 0 50%) 0 0/32px 32px;border:1px solid #39424f;border-radius:8px;cursor:grab;max-width:100%}
+  canvas:active{cursor:grabbing}
+  #panel{width:320px;display:flex;flex-direction:column;gap:10px}
+  select,button,input[type=text]{width:100%;padding:8px;border-radius:6px;border:1px solid #39424f;background:#1d232e;color:#e8ecf2}
+  button{cursor:pointer;background:#2b6cb0;border:none;font-weight:600}
+  button.alt{background:#39424f}
+  .parts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .parts button{background:#232a36;font-weight:400;padding:7px 2px;font-size:13px}
+  .parts button.sel{background:#2b6cb0;font-weight:700}
+  label{font-size:13px;display:flex;justify-content:space-between}
+  input[type=range]{width:100%}
+  textarea{width:100%;height:150px;background:#0f1218;color:#9fe8a9;border:1px solid #39424f;border-radius:6px;font-size:11px}
+  .hint{font-size:12px;color:#9aa7b8;line-height:1.5}
+  .layer{display:flex;align-items:center;gap:6px;background:#232a36;border-radius:6px;padding:5px 8px;margin-bottom:4px;font-size:13px;cursor:pointer}
+  .layer.sel{background:#2b6cb0}
+  .layer span{flex:1}
+  .layer button{width:30px;padding:3px 0;background:#39424f}
+  h2{margin:0;font-size:17px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <h2>Chỉnh vị trí bộ phận — kéo trực tiếp trên hình</h2>
+  <canvas id="cv" width="900" height="900"></canvas>
+  <div class="hint">Kéo chuột để di chuyển bộ phận đang chọn. Lăn chuột trên hình để phóng to/thu nhỏ bộ phận đó. Giữ Shift + lăn chuột để xoay. Phím mũi tên dịch 1px (Shift: 10px).</div>
+</div>
+<div id="panel">
+  <label>Nhân vật / góc</label>
+  <select id="setSel"></select>
+  <label>Bộ phận</label>
+  <div class="parts" id="partBtns"></div>
+  <label>Dịch ngang X <span id="vDx"></span></label>
+  <input type="range" id="dx" min="-300" max="300" step="1">
+  <label>Dịch dọc Y <span id="vDy"></span></label>
+  <input type="range" id="dy" min="-300" max="300" step="1">
+  <label>Tỉ lệ kích thước <span id="vScale"></span></label>
+  <input type="range" id="scale" min="0.3" max="2.2" step="0.01">
+  <label>Xoay (độ) <span id="vRot"></span></label>
+  <input type="range" id="rot" min="-180" max="180" step="1">
+  <label>Độ mờ <span id="vAlpha"></span></label>
+  <input type="range" id="alpha" min="0.1" max="1" step="0.05">
+  <label>Thứ tự layer (trên cùng vẽ đè lên)</label>
+  <div id="layerList"></div>
+  <button id="resetPart" class="alt">Đặt lại bộ phận này</button>
+  <button id="resetAll" class="alt">Đặt lại toàn bộ nhân vật</button>
+  <button id="exportBtn">Xuất cấu hình JSON</button>
+  <button id="copyBtn" class="alt">Copy cấu hình</button>
+  <label>Nhập cấu hình (dán JSON rồi bấm Nhập)</label>
+  <textarea id="io" placeholder='{"F_kimdung_white_swordswoman_side":{"head":{"dx":0,"dy":-10,"scale":1,"rot":0}}}'></textarea>
+  <button id="importBtn" class="alt">Nhập cấu hình</button>
+  <div class="hint">Cấu hình lưu tự động trong trình duyệt. Gửi file JSON xuất ra cho Harbor để áp vào engine render clip mới.</div>
+</div>
+<script>
+const SETS = [
+ "A_ice_swordswoman_side","A_ice_swordswoman_3q",
+ "B_flame_fighter_side","B_flame_fighter_3q",
+ "C_lightning_spearwoman_side","C_lightning_spearwoman_3q",
+ "F_kimdung_white_swordswoman_side","F_kimdung_white_swordswoman_3q",
+ "M_kimdung_teal_hero_side","M_kimdung_teal_hero_3q"];
+const PARTS = ["coat","scarf","thigh_far","shin_far","upperarm_free","forearm_free","thigh","shin","torso","weapon","upperarm_sword","forearm_sword","head"];
+const SRC = {upperarm_sword:"upperarm",forearm_sword:"forearm",upperarm_free:"upperarm",forearm_free:"forearm",thigh_far:"thigh",shin_far:"shin"};
+const LABEL = {head:"Đầu",torso:"Thân",upperarm_sword:"Bắp tay cầm kiếm",forearm_sword:"Cẳng tay cầm kiếm",upperarm_free:"Bắp tay không kiếm",forearm_free:"Cẳng tay không kiếm",thigh:"Đùi gần",shin:"Cẳng chân gần",thigh_far:"Đùi xa",shin_far:"Cẳng chân xa",scarf:"Khăn",weapon:"Vũ khí",coat:"Tà áo"};
+// base placement: center x,y and target height on 900px canvas (guard pose)
+const BASE = {
+  head:{x:450,y:170,h:230}, torso:{x:450,y:400,h:270},
+  upperarm_sword:{x:545,y:420,h:170}, forearm_sword:{x:600,y:560,h:180},
+  upperarm_free:{x:355,y:420,h:160}, forearm_free:{x:310,y:550,h:170},
+  thigh:{x:465,y:620,h:210}, shin:{x:475,y:800,h:220},
+  thigh_far:{x:415,y:620,h:200}, shin_far:{x:405,y:795,h:210},
+  scarf:{x:300,y:330,h:150}, weapon:{x:660,y:520,h:360}, coat:{x:330,y:640,h:220}
+};
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+let curSet = SETS[6], curPart = 'head';
+let state = JSON.parse(localStorage.getItem('partEditorState') || '{}');
+const imgs = {};
+function defState(part){ return {dx:0,dy:0,scale:1,rot:0,alpha:(part&&part.endsWith('_far'))?0.75:1}; }
+function st(set,part){
+  state[set] = state[set] || {};
+  state[set][part] = Object.assign(defState(part), state[set][part] || {});
+  return state[set][part];
+}
+function save(){ localStorage.setItem('partEditorState', JSON.stringify(state)); }
+function loadSet(set){
+  PARTS.forEach(p=>{
+    const key = set+'/'+p;
+    if(!imgs[key]){ const im = new Image(); im.onload = draw; im.src = 'parts/'+set+'/'+(SRC[p]||p)+'.png'; imgs[key]=im; }
+  });
+}
+function layers(set){
+  state[set] = state[set] || {};
+  if(!Array.isArray(state[set]._layers) || state[set]._layers.length !== PARTS.length)
+    state[set]._layers = [...PARTS].reverse(); // top first
+  return state[set]._layers;
+}
+function draw(){
+  ctx.clearRect(0,0,900,900);
+  // ground line + center guide
+  ctx.strokeStyle='rgba(255,255,255,.18)'; ctx.beginPath();
+  ctx.moveTo(450,0); ctx.lineTo(450,900); ctx.moveTo(0,880); ctx.lineTo(900,880); ctx.stroke();
+  for(const p of [...layers(curSet)].reverse()){
+    const im = imgs[curSet+'/'+p]; if(!im || !im.complete || !im.naturalWidth) continue;
+    const b = BASE[p], s = st(curSet,p);
+    const h = b.h * s.scale, w = h * im.naturalWidth / im.naturalHeight;
+    ctx.save();
+    ctx.globalAlpha = s.alpha;
+    ctx.translate(b.x + s.dx, b.y + s.dy);
+    ctx.rotate(s.rot * Math.PI/180);
+    ctx.drawImage(im, -w/2, -h/2, w, h);
+    if(p === curPart){
+      ctx.globalAlpha = 1; ctx.strokeStyle = '#ffd34d'; ctx.lineWidth = 2;
+      ctx.setLineDash([6,4]); ctx.strokeRect(-w/2,-h/2,w,h); ctx.setLineDash([]);
+      ctx.fillStyle = '#ffd34d'; ctx.beginPath(); ctx.arc(0,0,5,0,7); ctx.fill();
+    }
+    ctx.restore();
+  }
+  syncPanel();
+}
+function syncPanel(){
+  const s = st(curSet,curPart);
+  for(const k of ['dx','dy','scale','rot','alpha']) document.getElementById(k).value = s[k];
+  vDx.textContent = Math.round(s.dx)+'px'; vDy.textContent = Math.round(s.dy)+'px';
+  vScale.textContent = s.scale.toFixed(2)+'x'; vRot.textContent = Math.round(s.rot)+'°';
+  vAlpha.textContent = Math.round(s.alpha*100)+'%';
+  document.querySelectorAll('#partBtns button').forEach(b=>b.classList.toggle('sel', b.dataset.part===curPart));
+  const ll = document.getElementById('layerList'); ll.innerHTML='';
+  layers(curSet).forEach((p,i)=>{
+    const row=document.createElement('div'); row.className='layer'+(p===curPart?' sel':'');
+    row.innerHTML='<span>'+LABEL[p]+'</span>';
+    const up=document.createElement('button'); up.textContent='▲'; up.title='Đưa lên trên';
+    const dn=document.createElement('button'); dn.textContent='▼'; dn.title='Đưa xuống dưới';
+    up.onclick=e=>{ e.stopPropagation(); const L=layers(curSet);
+      if(i>0){ [L[i-1],L[i]]=[L[i],L[i-1]]; save(); draw(); } };
+    dn.onclick=e=>{ e.stopPropagation(); const L=layers(curSet);
+      if(i<L.length-1){ [L[i+1],L[i]]=[L[i],L[i+1]]; save(); draw(); } };
+    row.onclick=()=>{ curPart=p; draw(); };
+    row.appendChild(up); row.appendChild(dn); ll.appendChild(row);
+  });
+}
+// UI build
+const setSel = document.getElementById('setSel');
+SETS.forEach(s=>{ const o=document.createElement('option'); o.value=s; o.textContent=s; setSel.appendChild(o); });
+setSel.value = curSet;
+setSel.onchange = ()=>{ curSet = setSel.value; loadSet(curSet); draw(); };
+const partBtns = document.getElementById('partBtns');
+[...PARTS].reverse().forEach(p=>{
+  const b=document.createElement('button'); b.textContent=LABEL[p]; b.dataset.part=p;
+  b.onclick=()=>{ curPart=p; draw(); }; partBtns.appendChild(b);
+});
+for(const k of ['dx','dy','scale','rot','alpha']){
+  document.getElementById(k).addEventListener('input', e=>{
+    st(curSet,curPart)[k] = parseFloat(e.target.value); save(); draw();
+  });
+}
+// drag
+let drag=null;
+function pos(e){ const r=cv.getBoundingClientRect();
+  return {x:(e.clientX-r.left)*900/r.width, y:(e.clientY-r.top)*900/r.height}; }
+cv.addEventListener('pointerdown', e=>{
+  const m=pos(e);
+  // pick topmost part whose box contains point, else current
+  for(const p of layers(curSet)){
+    const im=imgs[curSet+'/'+p]; if(!im||!im.naturalWidth) continue;
+    const b=BASE[p], s=st(curSet,p), h=b.h*s.scale, w=h*im.naturalWidth/im.naturalHeight;
+    if(Math.abs(m.x-(b.x+s.dx))<w/2 && Math.abs(m.y-(b.y+s.dy))<h/2){ curPart=p; break; }
+  }
+  const s=st(curSet,curPart);
+  drag={mx:m.x,my:m.y,dx:s.dx,dy:s.dy}; cv.setPointerCapture(e.pointerId); draw();
+});
+cv.addEventListener('pointermove', e=>{
+  if(!drag) return; const m=pos(e), s=st(curSet,curPart);
+  s.dx=drag.dx+(m.x-drag.mx); s.dy=drag.dy+(m.y-drag.my); save(); draw();
+});
+cv.addEventListener('pointerup', ()=>drag=null);
+cv.addEventListener('wheel', e=>{
+  e.preventDefault(); const s=st(curSet,curPart);
+  if(e.shiftKey) s.rot += (e.deltaY<0?2:-2);
+  else s.scale = Math.min(2.2, Math.max(0.3, s.scale*(e.deltaY<0?1.04:0.96)));
+  save(); draw();
+},{passive:false});
+document.addEventListener('keydown', e=>{
+  const s=st(curSet,curPart), step=e.shiftKey?10:1; let used=true;
+  if(e.key==='ArrowLeft')s.dx-=step; else if(e.key==='ArrowRight')s.dx+=step;
+  else if(e.key==='ArrowUp')s.dy-=step; else if(e.key==='ArrowDown')s.dy+=step;
+  else used=false;
+  if(used){ e.preventDefault(); save(); draw(); }
+});
+resetPart.onclick=()=>{ state[curSet][curPart]=defState(curPart); save(); draw(); };
+resetAll.onclick=()=>{ state[curSet]={}; save(); draw(); };
+function exportJSON(){
+  const out={};
+  for(const set of Object.keys(state)){
+    out[set]={};
+    for(const p of Object.keys(state[set])){
+      const s=state[set][p];
+      if(s.dx||s.dy||s.scale!==1||s.rot||s.alpha!==1)
+        out[set][p]={dx:Math.round(s.dx),dy:Math.round(s.dy),scale:+s.scale.toFixed(3),rot:Math.round(s.rot),alpha:s.alpha};
+    }
+    out[set]._layers = layers(set);
+    if(Object.keys(out[set]).length<=1 && JSON.stringify(out[set]._layers)===JSON.stringify([...PARTS].reverse())) delete out[set];
+  }
+  return JSON.stringify(out,null,2);
+}
+exportBtn.onclick=()=>{
+  const blob=new Blob([exportJSON()],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='part_positions.json'; a.click();
+  document.getElementById('io').value=exportJSON();
+};
+copyBtn.onclick=()=>{ document.getElementById('io').value=exportJSON();
+  navigator.clipboard && navigator.clipboard.writeText(exportJSON()); };
+importBtn.onclick=()=>{
+  try{ const data=JSON.parse(document.getElementById('io').value);
+    for(const set of Object.keys(data)){
+      if(Array.isArray(data[set]._layers)){ state[set]=state[set]||{}; state[set]._layers=data[set]._layers; }
+      for(const p of Object.keys(data[set])) if(p!=='_layers') Object.assign(st(set,p), data[set][p]);
+    }
+    save(); draw(); alert('Đã nhập cấu hình.');
+  }catch(err){ alert('JSON không hợp lệ: '+err.message); }
+};
+loadSet(curSet); draw();
+</script>
+</body>
+</html>

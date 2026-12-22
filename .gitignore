@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+clips/
+qc/
+*.mp4
+*.zip
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+.env

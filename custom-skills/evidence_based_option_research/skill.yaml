@@ -1,0 +1,8 @@
+name: evidence_based_option_research
+title: Evidence Based Option Research
+description: Research and rank providers, tools, models or offers against the user's hard constraints with verified terms, expiry and compatibility, separating measured facts from vendor claims and estimates.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active

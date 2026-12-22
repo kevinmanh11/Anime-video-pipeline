@@ -1,0 +1,8 @@
+name: frequent_progress_reports
+title: Frequent Progress Reports
+description: Report progress every minute or few seconds on a long job, render or browser task without the reporter timing out or inventing status, and use it before creating any such recurring check.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active

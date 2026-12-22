@@ -1,0 +1,8 @@
+name: locked_keyframe_video
+title: Locked Keyframe Video
+description: Build AI video from locked keyframe images that stay consistent across frames and scenes against a character sheet, verifying every frame at full size and waiting for the user's lock before rendering.
+category: Media
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active

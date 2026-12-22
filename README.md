@@ -15,13 +15,14 @@ Tài khoản Muse khác clone repo này là đọc được toàn bộ đồ ngh
 
 ## Không có trong repo
 - Model weights (script tự tải từ Hugging Face khi chạy)
-- Clip mp4, ảnh khóa lớn, asset 3D (giữ ở kho riêng)
+- Clip mp4 chưa chốt, ảnh khóa lớn, asset 3D (giữ ở kho riêng)
 - Token/khóa bí mật
 
 ## Quy ước
 - Mỗi project có `LOG.md` ghi từng bước tạo và lỗi gặp phải.
 - Clip đặt tên `vNN_mota` trong `clips/`, ghi vào `VERSIONS.md`.
 - Render luôn báo fps, seed, độ phân giải, thời gian render.
+- Video Steven chốt: upload mp4 vào `videos_chot/`, đặt tên `<model>_<YYYYMMDD>_<HHmm>_<ten-goc>.mp4` (ngày giờ tạo Asia/Saigon), ghi cả tên gốc + fps/seed/độ phân giải/thời gian render/QC vào `videos_chot/INDEX.md`. Tên gốc trong project giữ nguyên để đối chiếu `VERSIONS.md`.
 
 ## Thư mục project bổ sung (2026-12-22)
 - `anime_3d/` — script render/rig 3D (repo clone sculta/jolteon/bonedry/hullyeah không đẩy, clone lại từ nguồn gốc khi cần)

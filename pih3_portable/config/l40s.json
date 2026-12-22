@@ -1,0 +1,1 @@
+{"card": "L40S 48GB", "profile": "fp8", "driver_min": 570, "cuda": "cu128 hoặc cu130 nếu driver >=580", "model_gb": 53.7, "disk_need_gb": 70, "measured": "Chưa đo tốc độ/chất lượng trên L40S", "notes": "Vultr/Civo/AceCloud có L40S. VRAM 48GB thừa cho peak ~29GB."}

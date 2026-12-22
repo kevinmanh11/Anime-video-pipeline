@@ -122,3 +122,12 @@
 - 2026-12-22 10:31 Steven chốt ảnh không tia lửa. v18: khóa keyframe_duel -> keyframe_end_nosparks, 1152x640/121 frame/24fps/seed 42, prompt bỏ tia lửa. Script ltx_nosparks_test.py có đủ main guard.
 - 2026-12-22 10:40 Steven chốt đóng gói một nút. Đã dựng ltx_studio/ltx_studio.py (marimo, upload đầu-cuối, prompt/seed/kích thước, nút Render, model resident, hiện clip + thông số) + README, zip your_files/ltx_studio_molab.zip. Chưa chạy thử trên molab (v18 đang render).
 - v18 xong render 8,0 giây peak 9,8GB nhưng QC hỏng nặng giữa clip: frame 60/90 xuất hiện mặt hoạt hình cam khổng lồ che nhân vật, frame 0/120 sạch không tia lửa. Không giao. Retake v19 seed 43 cùng khóa.
+- v19 seed 43 render 7,9 giây peak 9,8GB, không tia lửa nhưng QC vẫn lỗi: frame 60 kiếm đôi nằm ngang + bà lão mọc sash đỏ, frame 90 katana biến mất. LTX seed nào cũng có lỗi giữa clip, cần quét seed chọn bản sạch bằng studio một nút thay vì render từng bản qua trình duyệt.
+- 2026-12-22 11:13 Steven: clip v17 ổn, chỉ bị tia lửa, clip vừa rồi kém. v20: lấy nền v13, xóa tia lửa/lóe sáng bằng thay pixel sáng quanh điểm chạm bằng nền frame 40 (camera khóa), frame 72-117. QC frame 90 hết tia lửa, còn vệt mờ nhẹ đầu gậy.
+- v21: xóa tia lửa mạnh hơn v20 (vùng rộng 230px, ngưỡng sáng/ấm thấp hơn, frame 65-121). QC frame 90/96 hết tia lửa/lóe sáng; còn vệt đầu gậy mờ trôi nhẹ.
+- 2026-12-22 11:20 Steven đính chính: ý là render lại không tia lửa (không xóa hậu kỳ). v22 quét seed 44/45/46 trong một lần chạy, khóa keyframe_duel -> keyframe_end_nosparks, 1152x640/121 frame/24fps.
+- 2026-12-22 11:22 Steven: sau lượt quét seed này xóa hết notebook, làm lại chỉ còn giao diện bấm nút tương tự piH3 direct (trái option 1/4, phải video 3/4, một khung không scroll).
+- Giao diện studio: margin 20px giữa cột trái và cột phải, tránh video tràn che options (Steven chốt 2026-12-22 11:22).
+- v22 quét seed xong: 44 render 8,0 giây (kiếm mờ), 45 render 7,8 giây (sạch nhất, không tia lửa, kiếm cứng frame 90, giữa clip kiếm mềm thoáng qua), 46 render 7,6 giây (người khổng lồ che khung, hỏng). Peak 9,8GB cả ba. Giao seed45.
+- Tiếp theo theo lệnh Steven: xóa hết notebook, dựng lại giao diện bấm nút kiểu piH3 direct, margin 20px giữa hai cột.
+- Dựng studio trên molab chưa xong: đã xóa file ltx_*.py cũ, còn notebook.py + pyproject.toml; upload ltx_studio.py lỗi rồi hủy, chưa test Render. Cần chạy lại upload.

@@ -43,9 +43,14 @@
 - **Video chốt**: upload mp4 qua trình duyệt vào `videos_chot/`, tên `<model>_<YYYYMMDD>_<HHmm>_<tên-gốc>.mp4`; hiện chưa clip nào chốt.
 - **LTX không tia lửa**: v18 seed 42 giữa clip bịa mặt hoạt hình cam khổng lồ; v19 seed 43 kiếm đôi/sash đỏ/katana biến mất một đoạn — cả hai 1152×640/121 frame/24fps, render ~8s, peak 9,8GB, chưa sạch. Harbor đề xuất quét 5 seed bằng studio một nút, Steven chưa duyệt quét.
 - **LTX studio một nút** đã đóng gói `ltx_studio_molab.zip` (model resident, hiện fps/seed/độ phân giải/giây render), mới kiểm tra cú pháp, chưa chạy thử trên molab. Render qua điều khiển trình duyệt chậm ở khâu thao tác (6–9 phút, đo 17–21 phút/lượt) chứ không phải GPU (~8s/clip).
+- **LTX không tia lửa tiếp**: v20/v21 xóa tia lửa hậu kỳ từ v13 vẫn còn tia lửa — Steven muốn render lại thật. Quét seed 44/45/46 (1152×640/121 frame/24fps, render 7,6–8,0s, peak 9,8GB): chọn **v22 seed 45** sạch nhất (không tia lửa, mặt rõ, kiếm cứng lúc chạm gậy, chỉ mềm thoáng qua một nhịp), chờ Steven xác nhận chốt.
+- **LTX studio dựng lại**: Steven yêu cầu xóa hết notebook small-model-test, chỉ còn giao diện bấm nút kiểu pi-H3 direct, margin đúng 20px giữa cột trái/phải. Upload `ltx_studio.py` thất bại/bị hủy nên giao diện chưa hiện; đã sửa lỗi `gap` (marimo tính rem) thành đúng 20px và đóng gói lại, chờ Steven chọn chạy lại hay để sau.
+- **Kaguya v3/v4**: v3 đã giao thay v2 (khôi phục đủ 162.944 tam giác, sửa lỗi indices uint16 tràn); v4 nhúng texture mặt 2048 + ảnh beauty render toon/rim/outline/bloom ~7,5/10 so với game ~8,5/10 (lớp đẹp nằm ở render, GLB chỉ cải thiện texture mặt). Vẫn 0 animation, 1 outfit, mặt một biểu cảm.
+- **Repo thực ra đang public** (đính chính, không phải private như ghi trước); Steven đã được hướng dẫn chuyển private qua Settings > Danger Zone, tính đến 13:57 chưa xác nhận đã chuyển.
+- **Đẩy GitHub mỗi giờ**: lượt 11:38 bị chặn thẻ phê duyệt ghi hết hạn (48 file chờ); lượt 13:58 thành công — branch `auto/2026-12-22-1358`, PR #1 merge vào main (48 file).
 
 ## Việc đang mở / chưa chốt
-- LTX không tia lửa v18/v19 chưa sạch: chờ Steven duyệt quét 5 seed; test LTX studio một nút trên molab; chốt clip đầu tiên đưa lên `videos_chot/`.
+- LTX v22 seed 45 chờ Steven xác nhận chốt; dựng/test LTX studio một nút trên molab (bản sửa margin); chốt clip đầu tiên đưa lên `videos_chot/`; chuyển repo GitHub về private.
 - Test 10 shot pi-H3 preset 1152×640; dựng batch 10 phút/ngày; đóng quy trình thành skill.
 - Kaggle pack LTX/Wan; đo tạo ảnh batch 4; test Kimodo/Blender/Lida/Ekza; bake animation + trích outfit Kaguya.
 - Hanfu v23 và LTX-2.5 giữ nguyên trạng thái dừng, chỉ chạy lại khi Steven yêu cầu.

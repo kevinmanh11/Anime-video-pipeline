@@ -39,7 +39,7 @@
 ## 2026-12-22 — LTX studio, Astra, GitHub
 - LTX: mặt/kiếm ở 1152×640 ổn, tia lửa bằng prompt/hậu kỳ đều chưa tới — Steven chốt render lại không tia lửa, quét seed; sau đó xóa notebook cũ, dựng lại giao diện bấm nút kiểu pi-H3 direct, margin 20px giữa hai cột.
 - **Game GPT-6.3 Astra**: trích thật Vespers hiệp sĩ (56 joint) và Eclipse Kaguya (24 joint) ra GLB; bản v2/v3 làm đẹp mặt/outfit, vẫn 0 animation, Kaguya 1 outfit. Princess có 11 outfit rời nhưng 0 rig.
-- **GitHub**: kết nối tài khoản kevinmanh11, repo private `Anime-video-pipeline` chứa code/tài liệu/LOG theo từng thư mục project + `HUONG_DAN_DAY_DU.md` + file tóm tắt này. Đẩy tự động mỗi giờ: có thay đổi tạo branch `auto/...` merge vào main, Steven phê duyệt thường trực, không thông báo trừ khi lỗi.
+- **GitHub**: kết nối tài khoản kevinmanh11, repo private `Anime-video-pipeline` chứa code/tài liệu/LOG theo từng thư mục project + `HUONG_DAN_DAY_DU.md` + file tóm tắt này. Đẩy tự động mỗi ngày 18:00: có thay đổi tạo branch `auto/...` merge vào main, Steven phê duyệt thường trực, không thông báo trừ khi lỗi.
 - **Video chốt**: upload mp4 qua trình duyệt vào `videos_chot/`, tên `<model>_<YYYYMMDD>_<HHmm>_<tên-gốc>.mp4`; hiện chưa clip nào chốt.
 - **LTX không tia lửa**: v18 seed 42 giữa clip bịa mặt hoạt hình cam khổng lồ; v19 seed 43 kiếm đôi/sash đỏ/katana biến mất một đoạn — cả hai 1152×640/121 frame/24fps, render ~8s, peak 9,8GB, chưa sạch. Harbor đề xuất quét 5 seed bằng studio một nút, Steven chưa duyệt quét.
 - **LTX studio một nút** đã đóng gói `ltx_studio_molab.zip` (model resident, hiện fps/seed/độ phân giải/giây render), mới kiểm tra cú pháp, chưa chạy thử trên molab. Render qua điều khiển trình duyệt chậm ở khâu thao tác (6–9 phút, đo 17–21 phút/lượt) chứ không phải GPU (~8s/clip).
@@ -47,7 +47,7 @@
 - **LTX studio dựng lại**: Steven yêu cầu xóa hết notebook small-model-test, chỉ còn giao diện bấm nút kiểu pi-H3 direct, margin đúng 20px giữa cột trái/phải. Upload `ltx_studio.py` thất bại/bị hủy nên giao diện chưa hiện; đã sửa lỗi `gap` (marimo tính rem) thành đúng 20px và đóng gói lại, chờ Steven chọn chạy lại hay để sau.
 - **Kaguya v3/v4**: v3 đã giao thay v2 (khôi phục đủ 162.944 tam giác, sửa lỗi indices uint16 tràn); v4 nhúng texture mặt 2048 + ảnh beauty render toon/rim/outline/bloom ~7,5/10 so với game ~8,5/10 (lớp đẹp nằm ở render, GLB chỉ cải thiện texture mặt). Vẫn 0 animation, 1 outfit, mặt một biểu cảm.
 - **Repo thực ra đang public** (đính chính, không phải private như ghi trước); Steven đã được hướng dẫn chuyển private qua Settings > Danger Zone, tính đến 13:57 chưa xác nhận đã chuyển.
-- **Đẩy GitHub mỗi giờ**: lượt 11:38 bị chặn thẻ phê duyệt ghi hết hạn (48 file chờ); lượt 13:58 thành công — branch `auto/2026-12-22-1358`, PR #1 merge vào main (48 file).
+- **Đẩy GitHub tự động**: lượt 11:38 bị chặn thẻ phê duyệt ghi hết hạn (48 file chờ); lượt 13:58 thành công — branch `auto/2026-12-22-1358`, PR #1 merge vào main (48 file); lượt 15:08 thành công — branch `auto/2026-12-22-1508`, PR #2 merge vào main (4 file). Steven đổi lịch từ mỗi giờ sang **mỗi ngày một lần lúc 18:00** (Asia/Saigon), các quy tắc còn lại giữ nguyên. Branch auto sau merge không tự biến mất; đề xuất bật "Automatically delete head branches" chưa được xác nhận.
 
 ## Việc đang mở / chưa chốt
 - LTX v22 seed 45 chờ Steven xác nhận chốt; dựng/test LTX studio một nút trên molab (bản sửa margin); chốt clip đầu tiên đưa lên `videos_chot/`; chuyển repo GitHub về private.

@@ -1,0 +1,18 @@
+{
+  "_ghi_chu": "Câu lệnh cho Kimodo (tools/kimodo_gen_worker.py trên molab). Mỗi mục -> clip KM_<name>_<i> (i = mẫu). Câu bắt đầu bằng 'A person', <= 10 s. Nhiều câu ngăn bằng dấu chấm = chuỗi nối tiếp, dur là danh sách.",
+  "model": "Kimodo-SOMA-RP-v1.2",
+  "samples": 2,
+  "seed": 7,
+  "clips": [
+    { "name": "Chop_Overhead", "prompt": "A person raises a sword high overhead with both hands and chops straight down hard.", "dur": 3.0 },
+    { "name": "Spear_Thrust", "prompt": "A person holds a spear with both hands, steps forward and thrusts it straight ahead.", "dur": 3.0 },
+    { "name": "Block_High", "prompt": "A person raises a sword horizontally above the head to block a strike from above.", "dur": 2.5 },
+    { "name": "Hit_Fall", "prompt": "A person is struck in the chest, staggers backward and falls down on the back.", "dur": 4.0 },
+    { "name": "Kneel_Bow", "prompt": "A person kneels down on both knees and bows deeply with hands on the floor.", "dur": 5.0 },
+    { "name": "Cheer_Arms", "prompt": "A person cheers excitedly, raising both fists in the air several times.", "dur": 4.0 },
+    { "name": "Clap", "prompt": "A person stands and claps hands happily.", "dur": 4.0 },
+    { "name": "Point_Order", "prompt": "A person stands tall and points forward with the right arm, giving an order.", "dur": 3.0 },
+    { "name": "Salute_Fist", "prompt": "A person stands straight and places the right fist into the left palm in front of the chest, then bows slightly.", "dur": 3.0 },
+    { "name": "Walk_Proud", "prompt": "A person walks forward slowly and proudly with the chest out.", "dur": 5.0 }
+  ]
+}

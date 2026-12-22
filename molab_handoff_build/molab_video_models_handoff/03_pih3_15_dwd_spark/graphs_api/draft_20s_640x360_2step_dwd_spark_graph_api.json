@@ -1,0 +1,207 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "Load LakonLab Adapter",
+    "inputs": {
+      "adapter_name": "pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors",
+      "adapter_strength": 1.0,
+      "model": [
+        "1",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "MiniMaxH3SigmaShift",
+    "inputs": {
+      "model": [
+        "5",
+        0
+      ],
+      "shift_video": 12.0,
+      "shift_audio": 3.0
+    }
+  },
+  "7": {
+    "class_type": "BlockSparseAttention",
+    "inputs": {
+      "start_percent": 0.0,
+      "end_percent": 1.0,
+      "dense_blocks": "",
+      "min_tokens": 12288,
+      "extra_tokens": 256,
+      "verbose": true,
+      "model": [
+        "6",
+        0
+      ],
+      "selection": "spark-attn",
+      "selection.keep_percent": 20.0,
+      "sink_conditioning": "exact_kv_and_rows"
+    }
+  },
+  "8": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "duel_key1_draft20s.png"
+    }
+  },
+  "9": {
+    "class_type": "MiniMaxH3ImageToVideo",
+    "inputs": {
+      "prompt": "Anime bamboo forest duel, continuous action for 20 seconds: the young swordsman lunges and slashes, the old woman parries with her wooden staff, sparks fly; close-up staff blocks sword; they separate and circle; he feints left, strikes right, she ducks and sweeps his leg; he leaps over, lands, spins with a horizontal slash; she blocks overhead, pushes him back; rapid exchange of three strikes and blocks; he jumps high for a final downward slash, she raises the staff to block, dust bursts; both land apart, breathing hard, weapons ready. Keep both characters consistent, one sword, one staff, camera mostly side view with one close-up.",
+      "width": 640,
+      "height": 360,
+      "length": 481,
+      "clip": [
+        "2",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "first_frame": [
+        "8",
+        0
+      ]
+    }
+  },
+  "10": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 31
+    }
+  },
+  "11": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "7",
+        0
+      ],
+      "conditioning": [
+        "9",
+        0
+      ]
+    }
+  },
+  "12": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler"
+    }
+  },
+  "13": {
+    "class_type": "pi-Flow Scheduler",
+    "inputs": {
+      "steps": 2,
+      "min_raw_t": 0.0,
+      "max_raw_t": 1.0,
+      "final_step_size_scale": 0.5,
+      "model": [
+        "7",
+        0
+      ]
+    }
+  },
+  "14": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "10",
+        0
+      ],
+      "guider": [
+        "11",
+        0
+      ],
+      "sampler": [
+        "12",
+        0
+      ],
+      "sigmas": [
+        "13",
+        0
+      ],
+      "latent_image": [
+        "9",
+        1
+      ]
+    }
+  },
+  "15": {
+    "class_type": "DWD Decode",
+    "inputs": {
+      "samples": [
+        "14",
+        0
+      ]
+    }
+  },
+  "16": {
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "samples": [
+        "14",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ]
+    }
+  },
+  "17": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "fps": 24.0,
+      "images": [
+        "15",
+        0
+      ],
+      "audio": [
+        "16",
+        0
+      ]
+    }
+  },
+  "18": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "17",
+        0
+      ],
+      "filename_prefix": "pih3_2step_i2v_640x360_seed31_draft20s",
+      "format": "auto",
+      "codec": "auto"
+    }
+  }
+}

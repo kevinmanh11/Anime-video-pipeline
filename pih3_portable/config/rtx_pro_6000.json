@@ -1,0 +1,1 @@
+{"card": "RTX PRO 6000 Blackwell 96GB", "profile": "blackwell", "driver_min": 580, "cuda": "cu130", "model_gb": 42.3, "disk_need_gb": 60, "measured": "molab 2026-12-20: 1344x768/141 frame/4-step+Spark = 30s/clip 5,875s, ~8,3/10", "notes": "Đúng bộ file đã đo thật. AceCloud/GPUtw/Modal/Vast/RunPod đều có card này."}

@@ -15,3 +15,7 @@
 - v16_ltx2b_distilled_fp16_1152_sparks — prompt nhấn tia lửa seed 44, render 8,0 giây, tệ hơn v13, không dùng.
 - v17_ltx2b_1152_sparks_composite — v13 + tia lửa ghép code, 1152x640, 24fps, seed 42.
 - v18_ltx2b_distilled_fp16_1152_nosparks — hỏng giữa clip (mặt cam khổng lồ), không dùng.
+- v19_ltx2b_distilled_fp16_1152_nosparks_s43 — không tia lửa, lỗi kiếm đôi/sash/kiếm biến mất giữa clip.
+- v20_ltx2b_1152_nosparks_from_v13 — v13 xóa tia lửa hậu kỳ, 1152x640, 24fps, seed 42.
+- v21_ltx2b_1152_nosparks_from_v13 — xóa tia lửa mạnh, 1152x640, 24fps, seed 42.
+- v22_ltx2b_1152_nosparks_seed44/45/46 — render lại không tia lửa; seed45 sạch nhất.

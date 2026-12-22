@@ -1,0 +1,1 @@
+{"card": "A100 80GB", "profile": "int8", "driver_min": 570, "cuda": "cu128 hoặc cu130 nếu driver >=580", "model_gb": 53.7, "disk_need_gb": 70, "measured": "Chưa đo. A100 không có FP8/FP4 phần cứng nên dùng INT8 diffusion + INT8 encoder", "notes": "Vultr credit 300 USD đốt ở card này hoặc L40S. Kỳ vọng chậm hơn H100/L40S, cần đo shot đầu tiên."}

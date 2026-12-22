@@ -1,0 +1,1 @@
+{"card": "RTX 5090 32GB", "profile": "blackwell", "driver_min": 570, "cuda": "cu128 hoặc cu130 nếu driver >=580", "model_gb": 42.3, "disk_need_gb": 60, "measured": "Chưa đo gói này trên 5090; peak VRAM workflow chính thức ~29GB nên vừa nhưng chật", "notes": "Không chạy thêm tiến trình GPU khác cùng lúc. Vast/RunPod rẻ nhất ở card này."}

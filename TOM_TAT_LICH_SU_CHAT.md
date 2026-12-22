@@ -1,0 +1,51 @@
+# Tóm tắt lịch sử chat — Steven × Harbor
+
+> Bản tóm tắt quyết định/kết quả theo ngày, cập nhật tự động mỗi giờ cùng lịch đẩy GitHub.
+> Không chứa transcript nguyên văn, token hay thông tin riêng tư. Chi tiết kỹ thuật: `HUONG_DAN_DAY_DU.md` + LOG.md từng project.
+> Cập nhật lần đầu: 2026-12-22.
+
+## Mục tiêu xuyên suốt
+- Pipeline video AI **local/free** đạt chất lượng Gemini Omni Flash, **1 clip 10 phút/ngày**; ước mơ dài hạn 2 giây máy/1 giây phim, 1 tập anime 30 phút/ngày bằng thư viện nhân vật/chuyển động/bối cảnh tái sử dụng.
+- Ngân sách GPU ~100k VND/tháng; không mua credit cloud làm giải pháp, tiền chỉ cứu hộ khi mất molab.
+- Đánh giá cực kỳ khách quan/khắt khe, số đo thật tách khỏi ước lượng; luôn báo fps/seed/độ phân giải/giây render; chờ Steven chốt mới render; retake đúng đoạn lỗi.
+- Tạo video AI trực tiếp trong Muse bị chặn theo khu vực tài khoản (thử 17 và 20/12) — đường đi là pipeline local + rig/code.
+
+## 2026-12-17 — Khởi đầu rig anime
+- Steven đặt tên trợ lý **Harbor**. Quy ước: ghi LOG.md chi tiết từng bước/lỗi, clip `vNN_mota` + VERSIONS.md.
+- Dựng project anime fight rig: engine IK 12 động tác nguyên thủy + kịch bản dạng dữ liệu; tool chỉnh bộ phận nhân vật, tool chỉnh vị trí nhân vật.
+- Sở thích: video dọc 720×1280/60fps mượt; động tác tự nhiên có trọng lượng/quán tính, khóa bàn chân/trọng tâm.
+
+## 2026-12-18 → 19 — Rig, hanfu, chuyển hướng model video
+- Loop hanfu v23 dừng ở vòng 246 theo lệnh "Dừng" (19/12), clip cuối ~9,2/10 chưa final — không tự chạy lại.
+- LTX-2.5 trên molab dừng 19/12, chuyển hướng AniSora.
+- **AniSora V3.2 FP8**: turbo 832×480/4 step = 30s/clip 5s (chuẩn), balanced40 960×544 = 40s (bản đẹp); 3 step vỡ cảnh.
+- **FastH3 A/B**: đường ảnh khóa i2v là chính (~8,4–8,5/10), ref ~7,8/10; 480p + upscale 33,6s/clip gần chất lượng gốc. Kế hoạch batch 10 phút/ngày đã soạn, chưa chốt dựng.
+- Nguyên tắc molab: test mới notebook mới sạch, không song song GPU, kẹt sandbox restart ngay.
+
+## 2026-12-20 — pi-H3, hybrid, nhân vật 3D
+- **pi-H3 1.5/Spark/NVFP4**: Spark 4-step 1344×768 30s ~8,3/10; NVFP4 28,1s không phải bước nhảy; Kijai 2-step hết vệt ngang nhưng chậm. Đường chính **marimo direct không ComfyUI**, studio 5 cell một khung, mặc định 18fps, chỉ Upload ảnh.
+- **Chiều cao render chia hết cho 32** (1152×640 sạch; 648/612 trôi dọc). Preset 1152×640/steps 4 = 2,60:1, nút thắt là tỉ lệ retake; cổng test 10 shot đậu ≥8/10 mới dựng batch.
+- Pilot hybrid "Quán Trà Lúc 0 Giờ" 176,8s ~7,1/10; kiến trúc 3 lớp chốt: cảnh xa VRoid/VRM, cận mặt asset 2D lip-sync/blink, cao trào video model, camera khóa.
+- Nhân vật/motion: Charakuru cần credit + máy Windows/macOS; Mazat free/MIT hợp cast phụ; Kimodo thắng UniMate cho người; chưa repo nào bấm nút ra nhân vật toàn thân đẹp/rig sạch. Asset 3D phải free + rigged sẵn, đẹp mọi góc, thay được quần áo.
+- RAM máy local Muse rất thấp (available ~0,16–0,33 GiB) — check trước việc nặng.
+
+## 2026-12-21 — Dự phòng GPU, quy trình chuyên nghiệp, LTX 2B
+- Kaggle 2×T4 không thay molab cho pi-H3/AniSora; bộ dự phòng molab + Modal 30 USD/tháng + ZeroGPU/Kaggle; AceCloud hạn 7 ngày + KYC Ấn Độ, chưa tạo tài khoản. Gói pi-H3 portable đã dựng.
+- Quy trình video 7 khâu (canon → shotlist → asset → keyframe gate → prompt compiler → QC/retake → edit): test v2 đậu 5/6 dùng ngay. Nhịp chuẩn: render 10s nhịp nhanh, tăng tốc 1,5× hậu kỳ. "Test trước, tốt rồi thì đóng thành skill" — chưa chốt đóng skill.
+- **LTX-Video 2B distilled 0.9.8**: FP16 + xả T5 encoder peak 9,4GB vừa T4; bám prompt chữ yếu, khóa ảnh đầu-cuối giải quyết phần lớn; 1152×640 khóa đầu-cuối ~7,5/10 render 8,0s. Multi-scale hỏng do script lệch, chưa kết luận.
+- Sandbox molab bị thu hồi buổi sáng, cài lại xong (lạnh 53,83s, ấm 14,96s cache-hit).
+- Đích tạo ảnh khóa 1 ảnh 3 giây; đường local Illustrious/NoobAI + Lightning ước lượng 1–2s/ảnh, chưa đo.
+
+## 2026-12-22 — LTX studio, Astra, GitHub
+- LTX: mặt/kiếm ở 1152×640 ổn, tia lửa bằng prompt/hậu kỳ đều chưa tới — Steven chốt render lại không tia lửa, quét seed; sau đó xóa notebook cũ, dựng lại giao diện bấm nút kiểu pi-H3 direct, margin 20px giữa hai cột.
+- **Game GPT-6.3 Astra**: trích thật Vespers hiệp sĩ (56 joint) và Eclipse Kaguya (24 joint) ra GLB; bản v2/v3 làm đẹp mặt/outfit, vẫn 0 animation, Kaguya 1 outfit. Princess có 11 outfit rời nhưng 0 rig.
+- **GitHub**: kết nối tài khoản kevinmanh11, repo private `Anime-video-pipeline` chứa code/tài liệu/LOG theo từng thư mục project + `HUONG_DAN_DAY_DU.md` + file tóm tắt này. Đẩy tự động mỗi giờ: có thay đổi tạo branch `auto/...` merge vào main, Steven phê duyệt thường trực, không thông báo trừ khi lỗi.
+- **Video chốt**: upload mp4 qua trình duyệt vào `videos_chot/`, tên `<model>_<YYYYMMDD>_<HHmm>_<tên-gốc>.mp4`; hiện chưa clip nào chốt.
+- **LTX không tia lửa**: v18 seed 42 giữa clip bịa mặt hoạt hình cam khổng lồ; v19 seed 43 kiếm đôi/sash đỏ/katana biến mất một đoạn — cả hai 1152×640/121 frame/24fps, render ~8s, peak 9,8GB, chưa sạch. Harbor đề xuất quét 5 seed bằng studio một nút, Steven chưa duyệt quét.
+- **LTX studio một nút** đã đóng gói `ltx_studio_molab.zip` (model resident, hiện fps/seed/độ phân giải/giây render), mới kiểm tra cú pháp, chưa chạy thử trên molab. Render qua điều khiển trình duyệt chậm ở khâu thao tác (6–9 phút, đo 17–21 phút/lượt) chứ không phải GPU (~8s/clip).
+
+## Việc đang mở / chưa chốt
+- LTX không tia lửa v18/v19 chưa sạch: chờ Steven duyệt quét 5 seed; test LTX studio một nút trên molab; chốt clip đầu tiên đưa lên `videos_chot/`.
+- Test 10 shot pi-H3 preset 1152×640; dựng batch 10 phút/ngày; đóng quy trình thành skill.
+- Kaggle pack LTX/Wan; đo tạo ảnh batch 4; test Kimodo/Blender/Lida/Ekza; bake animation + trích outfit Kaguya.
+- Hanfu v23 và LTX-2.5 giữ nguyên trạng thái dừng, chỉ chạy lại khi Steven yêu cầu.

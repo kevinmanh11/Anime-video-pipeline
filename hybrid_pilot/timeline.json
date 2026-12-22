@@ -1,0 +1,310 @@
+[
+ {
+  "shot": "exterior",
+  "speaker": "Linh",
+  "text": "Quán trà của tôi chỉ mở lúc mười hai giờ đêm. Khách đến đây đều đã bỏ lỡ một khoảnh khắc nào đó.",
+  "start": 0.0,
+  "dur": 8.8
+ },
+ {
+  "shot": "wide",
+  "speaker": "Hạnh",
+  "text": "Anh Minh. Đừng nói là anh lại mang vé tàu ngày mai tới nữa nhé.",
+  "start": 8.8,
+  "dur": 3.38
+ },
+ {
+  "shot": "two_linh_minh",
+  "speaker": "Minh",
+  "text": "Lần này là thật. Mai anh về quê.",
+  "start": 12.18,
+  "dur": 3.32
+ },
+ {
+  "shot": "close_hanh",
+  "speaker": "Hạnh",
+  "text": "Câu này anh nói bảy đêm liên tiếp rồi. Vé thì ngày nào cũng là ngày mai.",
+  "start": 15.5,
+  "dur": 4.45
+ },
+ {
+  "shot": "close_minh",
+  "speaker": "Minh",
+  "text": "Anh thề, anh mua vé từ tuần trước. Sao ngày trên vé cứ tự đổi vậy?",
+  "start": 19.95,
+  "dur": 5.3
+ },
+ {
+  "shot": "close_linh",
+  "speaker": "Linh",
+  "text": "Vì quán này không giữ người. Nó chỉ giữ khoảnh khắc người ta chưa dám bước qua.",
+  "start": 25.25,
+  "dur": 4.86
+ },
+ {
+  "shot": "ticket",
+  "speaker": "Hạnh",
+  "text": "Để em kiểm chứng khoa học. Vé thật, mã thật, chỉ có quyết tâm của anh là hàng mẫu.",
+  "start": 30.11,
+  "dur": 4.77
+ },
+ {
+  "shot": "camera",
+  "speaker": "Hạnh",
+  "text": "Camera quán ghi anh bước vào lúc mười hai giờ. Hôm qua cũng mười hai giờ. Tuần trước cũng vậy.",
+  "start": 34.87,
+  "dur": 5.12
+ },
+ {
+  "shot": "close_minh",
+  "speaker": "Minh",
+  "text": "Vậy là anh bị kẹt trong quán này à?",
+  "start": 39.99,
+  "dur": 2.84
+ },
+ {
+  "shot": "close_linh",
+  "speaker": "Linh",
+  "text": "Không. Anh bị kẹt trong quyết định của chính mình.",
+  "start": 42.83,
+  "dur": 3.1
+ },
+ {
+  "shot": "two_hanh_minh",
+  "speaker": "Minh",
+  "text": "Em chụp anh làm gì?",
+  "start": 45.93,
+  "dur": 1.9
+ },
+ {
+  "shot": "camera",
+  "speaker": "Hạnh",
+  "text": "Làm bằng chứng. Nếu mai anh còn ở đây, em in ảnh dán khắp quán.",
+  "start": 47.83,
+  "dur": 4.16
+ },
+ {
+  "shot": "two_linh_minh",
+  "speaker": "Linh",
+  "text": "Minh, anh sợ chuyến tàu, hay sợ người đang chờ ở cuối chuyến tàu?",
+  "start": 52.0,
+  "dur": 4.58
+ },
+ {
+  "shot": "close_minh",
+  "speaker": "Minh",
+  "text": "Bà ngoại anh. Bà sẽ hỏi lương bao nhiêu, có người yêu chưa, bao giờ cưới.",
+  "start": 56.58,
+  "dur": 5.54
+ },
+ {
+  "shot": "close_hanh",
+  "speaker": "Hạnh",
+  "text": "Ba câu hỏi đó còn đáng sợ hơn cả phim kinh dị.",
+  "start": 62.12,
+  "dur": 2.98
+ },
+ {
+  "shot": "wide",
+  "speaker": "Minh",
+  "text": "Chưa hết. Bà còn giữ cây gậy tre từ hồi anh mười tuổi.",
+  "start": 65.09,
+  "dur": 4.96
+ },
+ {
+  "shot": "close_hanh",
+  "speaker": "Hạnh",
+  "text": "Em bắt đầu hiểu vì sao anh thà ngủ ở quán còn hơn về nhà.",
+  "start": 70.05,
+  "dur": 4.07
+ },
+ {
+  "shot": "two_hanh_minh",
+  "speaker": "Minh",
+  "text": "Anh không ngủ ở quán. Anh chỉ ngồi suy nghĩ tới sáng thôi.",
+  "start": 74.12,
+  "dur": 4.32
+ },
+ {
+  "shot": "hero_tea",
+  "speaker": "Linh",
+  "text": "Uống chén trà này đi. Nó không cho anh ký ức mới. Nó chỉ phóng đại điều anh đang sợ.",
+  "start": 78.44,
+  "dur": 5.42
+ },
+ {
+  "shot": "close_minh",
+  "speaker": "Minh",
+  "text": "Nếu anh ngất, nhớ chụp góc đẹp nhé.",
+  "start": 83.86,
+  "dur": 2.94
+ },
+ {
+  "shot": "close_hanh",
+  "speaker": "Hạnh",
+  "text": "Yên tâm. Em chụp cả lúc anh xấu nhất rồi.",
+  "start": 86.8,
+  "dur": 3.14
+ },
+ {
+  "shot": "memory",
+  "speaker": null,
+  "text": null,
+  "start": 89.94,
+  "dur": 7.0
+ },
+ {
+  "shot": "wide",
+  "speaker": "Hạnh",
+  "text": "Ờ... ký ức của anh có hiệu ứng điện ảnh hơi quá tay.",
+  "start": 96.94,
+  "dur": 3.51
+ },
+ {
+  "shot": "close_minh",
+  "speaker": "Minh",
+  "text": "Đó là bà anh trong đầu anh đấy. Ngoài đời bà chỉ cao mét rưỡi thôi.",
+  "start": 100.45,
+  "dur": 5.18
+ },
+ {
+  "shot": "close_linh",
+  "speaker": "Linh",
+  "text": "Vậy người anh sợ không phải bà. Là cảm giác mình chưa đủ tốt để trở về.",
+  "start": 105.63,
+  "dur": 4.8
+ },
+ {
+  "shot": "close_minh",
+  "speaker": "Minh",
+  "text": "Anh cứ nghĩ phải thành công rồi mới được về nhà.",
+  "start": 110.43,
+  "dur": 3.62
+ },
+ {
+  "shot": "two_hanh_minh",
+  "speaker": "Hạnh",
+  "text": "Nhà mà phải đạt chỉ tiêu mới được về thì gọi là công ty rồi anh.",
+  "start": 114.05,
+  "dur": 3.49
+ },
+ {
+  "shot": "close_minh",
+  "speaker": "Minh",
+  "text": "Nhưng bà hỏi bao giờ cưới thì anh trả lời sao?",
+  "start": 117.54,
+  "dur": 3.64
+ },
+ {
+  "shot": "close_hanh",
+  "speaker": "Hạnh",
+  "text": "Thì nói anh đang chờ vé tàu của người kia.",
+  "start": 121.18,
+  "dur": 2.47
+ },
+ {
+  "shot": "close_linh",
+  "speaker": "Linh",
+  "text": "Câu đó, để dành cho đêm mai.",
+  "start": 123.65,
+  "dur": 2.48
+ },
+ {
+  "shot": "hero_tea",
+  "speaker": "Linh",
+  "text": "Chuyến tàu ngày mai không đợi anh hoàn hảo. Nó chỉ đợi anh lên tàu.",
+  "start": 126.13,
+  "dur": 4.78
+ },
+ {
+  "shot": "phone",
+  "speaker": "Minh",
+  "text": "Bà ơi, mai con về. Bà đừng nấu nhiều quá nhé.",
+  "start": 130.91,
+  "dur": 6.32
+ },
+ {
+  "shot": "close_hanh",
+  "speaker": "Hạnh",
+  "text": "Anh nghe chưa? Bà cười kìa.",
+  "start": 137.23,
+  "dur": 2.06
+ },
+ {
+  "shot": "two_linh_minh",
+  "speaker": "Minh",
+  "text": "Bà bảo bà sẽ giấu cây gậy tre đi.",
+  "start": 139.29,
+  "dur": 3.02
+ },
+ {
+  "shot": "close_minh",
+  "speaker": "Minh",
+  "text": "Bà còn bảo, về muộn cũng được, miễn là về.",
+  "start": 142.31,
+  "dur": 3.84
+ },
+ {
+  "shot": "close_hanh",
+  "speaker": "Hạnh",
+  "text": "Thấy chưa. Bà đáng sợ nhất là lúc bà hiền.",
+  "start": 146.15,
+  "dur": 3.17
+ },
+ {
+  "shot": "clock",
+  "speaker": "Linh",
+  "text": "Mười hai giờ một phút. Cuối cùng thời gian cũng chịu đi tiếp.",
+  "start": 149.32,
+  "dur": 3.7
+ },
+ {
+  "shot": "exterior",
+  "speaker": "Hạnh",
+  "text": "Vậy là quán mất một khách quen.",
+  "start": 153.02,
+  "dur": 1.98
+ },
+ {
+  "shot": "exterior",
+  "speaker": "Linh",
+  "text": "Không sao. Đêm mai, sẽ có người khác bỏ lỡ một khoảnh khắc.",
+  "start": 155.0,
+  "dur": 4.16
+ },
+ {
+  "shot": "exterior",
+  "speaker": "Hạnh",
+  "text": "Đêm mai quán có mở tiếp không chị?",
+  "start": 159.16,
+  "dur": 2.22
+ },
+ {
+  "shot": "exterior",
+  "speaker": "Linh",
+  "text": "Quán chỉ đóng khi không còn ai bỏ lỡ điều gì nữa.",
+  "start": 161.38,
+  "dur": 3.28
+ },
+ {
+  "shot": "ticket_hanh",
+  "speaker": "Hạnh",
+  "text": "Chị Linh... sao trên quầy lại có vé tàu ghi tên em?",
+  "start": 164.66,
+  "dur": 3.63
+ },
+ {
+  "shot": "close_linh",
+  "speaker": "Linh",
+  "text": "Vì ai cũng có một chuyến tàu chưa dám lên.",
+  "start": 168.29,
+  "dur": 3.52
+ },
+ {
+  "shot": "exterior",
+  "speaker": null,
+  "text": null,
+  "start": 171.81,
+  "dur": 5.0
+ }
+]

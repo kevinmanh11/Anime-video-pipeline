@@ -19,3 +19,4 @@
 - v20_ltx2b_1152_nosparks_from_v13 — v13 xóa tia lửa hậu kỳ, 1152x640, 24fps, seed 42.
 - v21_ltx2b_1152_nosparks_from_v13 — xóa tia lửa mạnh, 1152x640, 24fps, seed 42.
 - v22_ltx2b_1152_nosparks_seed44/45/46 — render lại không tia lửa; seed45 sạch nhất.
+- v24_20s_4canh_final.mp4 — 20,04s, 4 cảnh nối, 481 frame, 24fps, 1152x640.

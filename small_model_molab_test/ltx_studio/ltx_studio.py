@@ -31,32 +31,36 @@ def _():
         transformer=transformer, vae=vae, torch_dtype=torch.bfloat16)
     pipe.to("cuda"); pipe.vae.enable_tiling()
     status = f"MODEL READY {torch.cuda.get_device_name(0)}"
-    return pipe, torch, gc, status
+    last_result = {}  # survives input changes so the clip stays visible while tweaking seed/prompt
+    return pipe, torch, gc, status, last_result
 
 @app.cell
 def _(mo, status):
     first_up = mo.ui.file(kind="button", label="Ảnh đầu")
     last_up = mo.ui.file(kind="button", label="Ảnh cuối")
-    prompt = mo.ui.text_area(value="Locked camera, exact same characters and background. One clear action. Consistent faces, outfits and weapons, clean 2D anime style, no new characters, no camera movement, no sparks, no glow.", label="Prompt", full_width=True)
+    prompt = mo.ui.text_area(value="Locked camera, exact same two anime characters and bamboo forest composition. The young armored swordsman on the left lunges forward and swings his katana down in one fast arc; the elderly woman on the right raises her wooden staff and blocks the blade cleanly, no sparks, no glow, no light effects. Leaves flutter, red sash and blue robe move with the motion. Consistent faces, outfits and weapons, clean 2D anime style, no new characters, no camera movement.", label="Prompt (mặc định = prompt v22 seed 45 đã đo)", full_width=True)
     seed = mo.ui.number(value=45, label="Seed")
-    width = mo.ui.dropdown(options=[832, 960, 1152], value=1152, label="Width")
-    height = mo.ui.dropdown(options=[480, 544, 640], value=640, label="Height")
-    frames_n = mo.ui.number(value=121, label="Frames")
-    fps = mo.ui.number(value=24, label="FPS")
+    # paired presets only: free width/height combos would stretch the keyframes
+    size = mo.ui.dropdown(options={"1152×640 (đã đo)": "1152x640", "960×544": "960x544", "832×480": "832x480"}, value="1152x640", label="Kích thước")
+    # LTX needs num_frames = 8k+1; free numbers like 120 break/truncate
+    frames_n = mo.ui.dropdown(options=[81, 121, 161, 241], value=121, label="Frames")
+    fps = mo.ui.dropdown(options=[12, 18, 24], value=24, label="FPS")
     render_btn = mo.ui.run_button(label="Render", kind="success")
     left = mo.vstack([mo.md(f"**LTX Studio**  \n{status}"), first_up, last_up, prompt,
-                      mo.hstack([seed, fps]), mo.hstack([width, height]), frames_n, render_btn])
-    return first_up, last_up, prompt, seed, width, height, frames_n, fps, render_btn, left
+                      mo.hstack([seed, fps]), size, frames_n, render_btn])
+    return first_up, last_up, prompt, seed, size, frames_n, fps, render_btn, left
 
 @app.cell
-def _(mo, pipe, torch, gc, first_up, last_up, prompt, seed, width, height, frames_n, fps, render_btn, left):
-    result = mo.md("Upload ảnh đầu + ảnh cuối, bấm **Render**.")
+def _(mo, pipe, torch, gc, last_result, first_up, last_up, prompt, seed, size, frames_n, fps, render_btn, left):
+    result = last_result.get("ui") or mo.md("Upload ảnh đầu + ảnh cuối, bấm **Render**.")
+    if render_btn.value and not (first_up.value and last_up.value):
+        result = mo.md("⚠️ Thiếu ảnh: upload đủ **ảnh đầu** và **ảnh cuối** rồi bấm Render lại.")
     if render_btn.value and first_up.value and last_up.value:
         import io, time
         from PIL import Image
         from diffusers.pipelines.ltx.pipeline_ltx_condition import LTXVideoCondition
         from diffusers.utils import export_to_video
-        w, h, nf = int(width.value), int(height.value), int(frames_n.value)
+        w, h = (int(x) for x in size.value.split("x")); nf = int(frames_n.value)
         first = Image.open(io.BytesIO(first_up.value[0].contents)).convert("RGB").resize((w, h))
         last = Image.open(io.BytesIO(last_up.value[0].contents)).convert("RGB").resize((w, h))
         with torch.no_grad():
@@ -70,13 +74,16 @@ def _(mo, pipe, torch, gc, first_up, last_up, prompt, seed, width, height, frame
             decode_timestep=0.05, decode_noise_scale=0.025, image_cond_noise_scale=0.0,
             prompt_embeds=emb.to(torch.float16), prompt_attention_mask=mask,
             generator=torch.Generator("cuda").manual_seed(int(seed.value))).frames[0]
-        out = f"ltx_{w}x{h}_seed{int(seed.value)}.mp4"
+        stamp = time.strftime('%H%M%S')  # no overwrite/browser-cache of previous take
+        out = f'ltx_{w}x{h}_seed{int(seed.value)}_{stamp}.mp4'
         export_to_video(frames, out, fps=int(fps.value))
         secs = time.time() - t0; peak = torch.cuda.max_memory_allocated() / 1e9
         del frames; gc.collect(); torch.cuda.empty_cache()
         result = mo.vstack([mo.md(f"**{out}** — {int(fps.value)}fps, seed {int(seed.value)}, {w}×{h}, render {secs:.1f} giây, peak {peak:.1f}GB"),
                            mo.video(out)])
-    mo.hstack([left, result], widths=[1, 3], gap=20)
+        last_result["ui"] = result
+    # gap is in rem (1rem = 16px): 1.25rem = 20px margin Steven asked for
+    mo.hstack([left, result], widths=[1, 3], gap=1.25)
     return
 
 if __name__ == "__main__":

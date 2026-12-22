@@ -1,0 +1,6 @@
+file 'clips_trim/v3_s01_ban_dieu_fast10.mp4'
+file 'clips_trim/v3_s02_quan_nho_fast10.mp4'
+file 'clips_trim/v3_s03_day_chuong_fast10.mp4'
+file 'clips_trim/v3_s04_chuong_rong_fast10.mp4'
+file 'clips_trim/v3_s05_tuong_duong_fast10.mp4'
+file 'clips_trim/v3_s06_hoang_hon_fast10.mp4'

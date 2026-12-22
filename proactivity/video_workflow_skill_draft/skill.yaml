@@ -1,0 +1,8 @@
+name: professional_video_workflow
+title: Professional AI Video Workflow
+description: Produce multi-shot AI video on pi-H3/MiniMax H3 with canon bible, shotlist lint, keyframe gates, H3 prompt compiler, per-shot QC and retake discipline; Steven approves keyframes before any render.
+category: Media
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active

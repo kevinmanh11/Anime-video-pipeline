@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astra Character Tool</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,sans-serif;background:#111318;color:#eee;display:flex;height:100vh}
+  #side{width:280px;padding:16px;background:#181b22;border-right:1px solid #2a2f3a;overflow:auto}
+  h1{font-size:18px;margin:0 0 4px} p{font-size:13px;color:#aab;line-height:1.5}
+  button{display:block;width:100%;margin:8px 0;padding:12px;border:0;border-radius:10px;background:#2b6cb0;color:#fff;font-size:15px;cursor:pointer;text-align:left}
+  button:hover{background:#3182ce} button.alt{background:#2d3748}
+  #view{flex:1;border:0;background:#000}
+  code{background:#0b0d11;padding:2px 5px;border-radius:4px}
+  #log{white-space:pre-wrap;font-size:12px;background:#0b0d11;border-radius:8px;padding:10px;min-height:90px}
+</style>
+</head>
+<body>
+<div id="side">
+  <h1>Astra Character Tool</h1>
+  <p>Hai game Astra 6.3 đã tải về, mở offline. Bấm game để chơi trong khung bên phải.</p>
+  <button onclick="openGame('games/vespers.html','Vespers of the Drowned')">1. Vespers of the Drowned</button>
+  <button onclick="openGame('games/eclipse-tokyo.html','Eclipse Tokyo')">2. Eclipse Tokyo</button>
+  <button class="alt" onclick="scanRig()">Quét rig nhân vật</button>
+  <button class="alt" onclick="document.getElementById('view').requestFullscreen()">Toàn màn hình</button>
+  <p id="now">Chưa mở game nào.</p>
+  <div id="log">Log quét rig sẽ hiện ở đây. Lưu ý: mở bằng file:// trình duyệt có thể chặn đọc iframe, khi đó mở game trực tiếp rồi dùng console.</div>
+  <p>Nguyên lý trích: chạy game, bắt <code>SkinnedMesh + Skeleton</code> trong scene, xuất GLB. Animation code-driven thì lấy mẫu góc xương theo thời gian rồi bake keyframe.</p>
+</div>
+<iframe id="view" title="game"></iframe>
+<script>
+function openGame(src,name){
+  document.getElementById('view').src=src;
+  document.getElementById('now').textContent='Đang mở: '+name;
+  log('Đã mở '+name+' ('+src+')');
+}
+function log(t){document.getElementById('log').textContent=t;}
+function scanRig(){
+  const f=document.getElementById('view');
+  try{
+    const w=f.contentWindow;
+    const keys=Object.keys(w).filter(k=>k.startsWith('__'));
+    log('Biến toàn cục thấy được: '+(keys.join(', ')||'không có')+'\nNếu có __G/__THREE thì rig bắt được từ console.');
+  }catch(e){
+    log('Trình duyệt chặn đọc iframe (file://). Mở thẳng file game trong games/ rồi mở DevTools console để quét rig.');
+  }
+}
+</script>
+</body>
+</html>

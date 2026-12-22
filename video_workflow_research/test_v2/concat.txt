@@ -1,0 +1,6 @@
+file 'clips/v2_s01_ban_dieu.mp4'
+file 'clips/v2_s02_quan_nho.mp4'
+file 'clips/v2_s03_day_chuong.mp4'
+file 'clips/v2_s04_chuong_rong.mp4'
+file 'clips/v2_s05_tuong_duong.mp4'
+file 'clips/v2_s06_hoang_hon.mp4'

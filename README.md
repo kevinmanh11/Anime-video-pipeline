@@ -22,3 +22,15 @@ Tài khoản Muse khác clone repo này là đọc được toàn bộ đồ ngh
 - Mỗi project có `LOG.md` ghi từng bước tạo và lỗi gặp phải.
 - Clip đặt tên `vNN_mota` trong `clips/`, ghi vào `VERSIONS.md`.
 - Render luôn báo fps, seed, độ phân giải, thời gian render.
+
+## Thư mục project bổ sung (2026-12-22)
+- `anime_3d/` — script render/rig 3D (repo clone sculta/jolteon/bonedry/hullyeah không đẩy, clone lại từ nguồn gốc khi cần)
+- `anime_character_studio_research/` — nghiên cứu Nerolithos/OpenVibeModel (bản clone deep_read không đẩy)
+- `anime_model_3js_blender_research/` — nghiên cứu Three.js/Blender, Lida, Mazat
+- `anime_parts_only/` — README bộ phận nhân vật (ảnh parts/sheets giữ local)
+- `astra_character_tool/`, `astra_games_preview/` — tool mở game Astra + ghi chú preview
+- `meo_treo_cay_cau_repo/` — project mèo treo cây cau
+- `motion_bank/` — inventory/manifest asset 2D + script (asset/clip giữ local)
+- `rig_reels/` — LOG rig reels
+- `video_workflow_research/` — nghiên cứu quy trình video + test v1/v2 (repo clone không đẩy)
+- `proactivity/` — bản nháp kế hoạch/scorecard/QC + draft skill quy trình video

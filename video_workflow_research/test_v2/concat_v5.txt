@@ -1,0 +1,6 @@
+file 'clips_trim/v5_s01_ban_dieu_12fps.mp4'
+file 'clips_trim/v5_s02_quan_nho_12fps.mp4'
+file 'clips_trim/v5_s03_day_chuong_12fps.mp4'
+file 'clips_trim/v5_s04_chuong_rong_12fps.mp4'
+file 'clips_trim/v5_s05_tuong_duong_12fps.mp4'
+file 'clips_trim/v5_s06_hoang_hon_12fps.mp4'

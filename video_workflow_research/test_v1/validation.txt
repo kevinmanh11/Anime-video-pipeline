@@ -1,0 +1,27 @@
+shots=6 schema_errors=0 gate_warnings=24
+WARN  S01: C01 outfit 'grey-black' != canon 'brown' -> REJECT KEYFRAME
+WARN  S01: text/speech bubble in keyframe -> REJECT KEYFRAME
+WARN  S01: canon_pass=false -> do not render
+WARN  S01: steven_approved=false -> render gate CLOSED
+WARN  S01: high generability risk ['animal count', 'arrow trajectory', 'background crowd', 'text in frame']
+WARN  S02: text/speech bubble in keyframe -> REJECT KEYFRAME
+WARN  S02: canon_pass=false -> do not render
+WARN  S02: steven_approved=false -> render gate CLOSED
+WARN  S03: C03 outfit 'patched brown' != canon 'patched beige-grey' -> REJECT KEYFRAME
+WARN  S03: text/speech bubble in keyframe -> REJECT KEYFRAME
+WARN  S03: canon_pass=false -> do not render
+WARN  S03: steven_approved=false -> render gate CLOSED
+WARN  S04: steven_approved=false -> render gate CLOSED
+WARN  S04: high generability risk ['effect lifecycle', 'dragon scale', 'foreground occlusion', 'rock destruction']
+WARN  S05: C01 outfit 'dark blue-black' != canon 'brown' -> REJECT KEYFRAME
+WARN  S05: C02 outfit 'white-pink' != canon 'green' -> REJECT KEYFRAME
+WARN  S05: text/speech bubble in keyframe -> REJECT KEYFRAME
+WARN  S05: canon_pass=false -> do not render
+WARN  S05: steven_approved=false -> render gate CLOSED
+WARN  S05: high generability risk ['large crowd', 'battlefield scale', 'banners and text', 'identity in wide shot']
+WARN  S06: C01 outfit 'blue' != canon 'brown' -> REJECT KEYFRAME
+WARN  S06: C02 outfit 'pink' != canon 'green' -> REJECT KEYFRAME
+WARN  S06: canon_pass=false -> do not render
+WARN  S06: steven_approved=false -> render gate CLOSED
+canon_pass_shots= S04
+render_allowed= none

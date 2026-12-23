@@ -73,3 +73,20 @@ Trước đó test nhanh Rigby2D/TextRig trên 1 ảnh nhân vật thật để 
 - runlocalai.co/tasks/interpolation + FrameCore RIFE skill (số RIFE CPU mâu thuẫn)
 - github.com/iamgatz/Bone-2D, Rigby2D, TextRig, OpenBone (claim, chưa kiểm file)
 - rembg isnet-anime; Depth Anything V2 Small ONNX; MediaPipe pose lite
+
+## Test rig hanfu thật 2026-12-23 (Rigby2D vs TextRig)
+Nhân vật: swordswoman hanfu trắng/xanh 739x1333, kiếm tay phải, tóc dài, tay áo rộng.
+- **TextRig: ĐẬU có điều kiện.** Agent viết skeleton 11 bones + 10 pieces + 2 animation
+  (idle, sword_swing), build DragonBones 19,2s CPU, atlas 2017x1352. Lỗi thật đã bắt:
+  thiếu piece forearm thì kiếm rời tay; polygon chồng nhau thì nhân đôi kiếm.
+  Renderer gốc không chạy được trên máy này (Playwright Chromium download fail sau
+  5 phút), preview bằng renderer CPU tự viết từ markup. Tóc/váy còn cứng, cần
+  deform/path wave + polygon ôm silhouette hơn để hết fill bịa.
+- **Rigby2D: TRƯỢT ở cửa vào cho bài toán này.** AutoRig không cắt ảnh phẳng
+  (autorig PNG bị từ chối), cần PSD/layer cắt sẵn — tức vẫn phải làm khâu cắt lớp
+  như TextRig trước. Render mặc định GPU/NVENC, đường software cần Playwright.
+  Sample nila.rigby validate ok nên editor/runtime không phải đồ giả; vai trò hợp:
+  chỉnh tay/lip-sync/film sau khi đã có layer, không phải máy rig từ 1 ảnh.
+- Kết luận: pipeline CPU lấy TextRig làm máy cắt+rig từ ảnh khóa, Rigby2D để dành
+  nếu sau này có PSD layer chuẩn. Cổng tiếp: render DragonBones thật (Pixi) +
+  deform tóc/váy + motion bank vung kiếm nhiều góc.

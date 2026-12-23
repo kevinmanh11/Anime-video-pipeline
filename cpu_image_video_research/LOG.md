@@ -7,3 +7,23 @@
 - v02 minterpolate mci 3 key: 1.06s 19 frame, 4.47s (4.2s/s). QC TRƯỢT: khung giữa bóng ma khi pose nhảy xa (frames/v02_strip.png).
 - v03 snap pose+shake: 1.5s 27 frame, 0.48s (0.32s/s). QC: nét mọi khung.
 - Kết luận + kiến trúc ghi RESEARCH_vi.md. Chưa test Rigby2D/TextRig/RIFE/EbSynth thật, chờ Steven chốt cổng test.
+- 2026-12-23 11:55 Steven chốt test rig Rigby2D/TextRig trên nhân vật hanfu thật.
+- Clone shallow: textrig 24MB, rigby2d 167MB. Rigby CLI chạy không cần npm install; AutoRig KHÔNG cắt ảnh phẳng (cần PSD/layer), render mặc định GPU/NVENC, software phải --allow-software.
+- TextRig: agent tự viết skeleton/pieces/animations JSON, pipeline cắt polygon + fill + DragonBones. Ảnh alpha sẵn thì không cần rembg.
+- Nhân vật test: anime_3d/assets/swordswoman_3q_transparent.png 739x1333, hanfu trắng/xanh, kiếm tay phải (trái khung), tóc dài, tay áo rộng, váy dài.
+- TextRig build hanfu v1: 9 pieces, atlas 1919x1299, build 16.8s CPU. Warnings: polygon lỏng, ~62k px2 ngoài polygon bị hấp thụ vào piece gần nhất (ruy băng/tóc/váy), fill occlusion sâu tới 124px ở hair_back.
+- Lỗi setup: cv2 bắt buộc do import chain morph (kể cả không morph); numpy2 phá scipy hệ thống, phải pin numpy1.26+opencv4.10. Renderer: npm install 50s ok nhưng Playwright Chromium download FAIL sau 5 phút -> không render bằng renderer gốc trên máy này, dùng CPU preview renderer từ markup để QC chuyển động.
+- Markup v2/v3: mở polygon tóc/váy; v04 preview lộ 2 lỗi thật: kiếm rời tay (thiếu piece forearm) + HAI kiếm (polygon váy chồng vùng kiếm). Sửa v3: tách forearm_sword, polygon váy tránh vùng kiếm. Build 10 pieces atlas 2017x1352, 19.2s.
+- v05 preview CPU (renderer PIL của Harbor từ markup, deform tạm rigid): 108 frame 6s, render 31.9s (5.3s/s, chậm do PIL xoay full-canvas, không phải số của TextRig). QC: 1 kiếm, tay bám chuôi lúc giơ, mặt nguyên, tóc/váy cứng như tấm, tay áo trái cứng.
+- Rigby2D: autorig ảnh PNG phẳng bị từ chối ("Unsupported file type .png"), AutoRig cần PSD/layer có sẵn; sample nila.rigby validate ok (39 bones/42 slots); render cần Playwright Chromium (download đã fail) và mặc định GPU/NVENC.
+- Steven chốt: render DragonBones thật + deform tóc/váy + kết hợp cử động mặt + chuyển kiếm sang tay gần (tay trái phía trước).
+- source_near.png: cắt kiếm tay xa, inpaint/xóa alpha vùng kiếm cũ, dán kiếm vào tay gần (chuôi 352,648). Tay xa trống, mép tay áo trái cắt thẳng còn thô.
+- Markup hanfu2: tóc 3 bone chain deform, váy deform skirt+skirt_hem+spine, kiếm parent forearm_left, polygon váy khoét notch tránh nhân đôi kiếm. Build 9 pieces atlas 2035x1317, 16.9s. Lỗi markup đã sửa: thứ tự bone parent-first, field rotation, pieces version 1, ease key cuối.
+- Playwright chromium-headless-shell tải được (bản full fail trước đó). Render DragonBones THẬT bằng renderer TextRig (Pixi): swing 36/36 frame distinct, mesh vertex deform 36/36, 19.8s; idle 10.8s.
+- v06/v07 assemble: swing 2s + idle 4s, 18fps, 540x960, inset mặt chớp 0.11s/2.7s + khẩu hình lúc idle. v06 lệch patch mắt/miệng, v07 sửa tọa độ. QC còn: lỗ notch váy lộ khi giơ kiếm, tay áo gần thành tấm trắng lớn lúc windup, deform tóc/váy còn nhẹ, mặt toàn thân quá nhỏ nên cử động mặt chỉ rõ ở inset.
+- Steven: "Vẽ lại ảnh đi" + "Chú ý bôi màu để tách biệt các chi tiết". Vẽ lại hanfu4 832x1472: kiếm tay gần tách hẳn váy, tay áo không phủ kiếm. Bôi màu tách piece: hanfu4_colormap.jpg 10 màu.
+- Lỗi alpha v08 đầu: tách nền theo khoảng cách trắng làm hanfu trắng trong suốt; sửa flood-fill vùng trắng nối biên. Build 23.4s, render DragonBones swing/idle deform 36/36.
+- v08 QC: hết lỗ váy, kiếm bám tay, tay áo windup vẫn tấm nhưng nhỏ hơn v07, khẩu hình inset còn lệch nhẹ.
+- Steven sửa: tô màu phải bảo model tô, không tự tô sai. Model tô phân đoạn hanfu4 (tóc tím, váy xanh lá, tay áo gần cam, kiếm đỏ...), silhouette IoU 0.91 với ảnh gốc.
+- Cắt layer theo mask màu model, build TextRig file-layer 11 pieces chỉ 4.6s. v09 QC: nghỉ/idle sạch hơn, nhưng cắt khít không underlap/fill nên windup lộ khe tay áo/tóc, giày có mảng đen.
+- Steven: "Tạo video đi". v10 20s 7 cảnh idle/swing nền phong: lỗi nhân vật nền lọt khung + tóc bị key thủng. v11 sửa key/bg nhưng hở mép parallax. v12 bg oversize.

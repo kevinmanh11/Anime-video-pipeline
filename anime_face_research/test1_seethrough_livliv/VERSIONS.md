@@ -1,0 +1,15 @@
+# VERSIONS
+- v01_seethrough_face_5s.mp4 — 24fps, seed 42, 768x768, ghép ~20s local; lỗi mảng xám cổ áo.
+- v02_seethrough_face_5s.mp4 — sửa cổ áo, blink 1,0/3,9s, miệng nói 2,0-4,6s, gaze irides ±8px.
+- v03_drawn_34view_5s.mp4 — 24fps, không seed (vẽ tham chiếu), 768x768 xuất từ 1280, ghép ~24s local; góc 3/4 blink 1,0/3,9s miệng 2,0-4,6s.
+- v04_drawn_34view_eyes_mouth_hair_6s.mp4 — 24fps, không seed, 768x768, ghép ~43s; gaze/blink x3/mày/miệng/tóc bay.
+- v05/v06 — crossfade quay đầu ghost mặt đôi, bỏ.
+- v07_drawn_headturn_flow_eyes_mouth_hair_7s.mp4 — 24fps, không seed, 768x768, ghép ~30s + flow; quay đầu flow morph qua góc 17 độ.
+- v08_headturn_noghost_eyes_mouth_hair_7s.mp4 — 24fps, không seed, 768x768, ghép ~32s; 5 góc vẽ, morph một nguồn bỏ bóng mờ.
+- v09_smooth60_headturn_eyes_mouth_hair_7s.mp4 — 60fps, không seed, 768x768; mượt, chớp mắt ~0,11s.
+- v10_fast_snap_headturn_5s.mp4 — 60fps, không seed, 768x768; snap 0,25s, chớp mắt ~0,11s.
+- v11_split_layers_mouth_6s.mp4 — 60fps, không seed, 768x768; tách lớp mắt/mày/mũi/miệng/tóc gắn chuyển động.
+- v12_headturn_split_mouth_8s.mp4 — 60fps, không seed, 768x768; quay đầu + tách lớp nói.
+- v13_front_split_mouth_6s.mp4 — 60fps, không seed, 768x768; miệng chính diện A/I/U/O tách lớp.
+- v14_snap_front34_mouth_9s.mp4 — 60fps, không seed, 768x768; snap dứt khoát, nói cả chính diện và nghiêng.
+- v15_snap3frame_noeye_blur_7s.mp4 — 60fps, không seed, 768x768, 7,45s/447 frame; snap 3 frame settle, bỏ 15 frame motion blur của v14 nên mắt không mờ lúc đổi góc.

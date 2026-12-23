@@ -50,9 +50,11 @@ Do not render, fix, continue or stop the underlying work, and do not remove this
 
 - Report in the chat at the cadence the user set for a live session they are watching, such as a remote notebook or browser task, even when there is no news. Silence while waiting for a handoff is what makes the user ask where things stand.
 
-- Put the current step, elapsed time and next milestone in each live update, and report an error in the same update with whether you are restarting it or need the user. Never leave a stuck or failed step unmentioned until the user notices.
+- Put the current stage, elapsed time in it, stages still remaining and next milestone in each live update, and report an error in the same update with whether you are restarting it or need the user. Never leave a stuck or failed step unmentioned until the user notices, and never quote the render or compute step time as the expected turnaround when setup, upload, model loading, queueing, download and quality checks take far longer.
 
 - Use the channel the user named for status, such as a paired session log, while still acting in the surface they watch. Switching the status source without saying so reads as going dark.
+
+- Answer a why is this taking so long question with that stage breakdown and the measured elapsed time per stage. A single total with no breakdown leaves the user unable to tell a stuck step from normal overhead.
 
 ## Report only what the status proves
 

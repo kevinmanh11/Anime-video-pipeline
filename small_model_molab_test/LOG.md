@@ -143,3 +143,4 @@
 - v24 20s 4 cảnh: cảnh1 v22 seed45 (render 7,8s), cảnh2 seed49 prompt hạ nhẹ (7,6s, sạch), cảnh3 seed45 (7,6s), cảnh4 seed45 (7,6s), đều 1152x640/121/24fps peak 19,3GB studio. Loại: cảnh1 s45 studio mặt trống, cảnh2 s45 cây khổng lồ, s47 tia lửa, s48 nổ sáng (có thể do upload desync fallback).
 - v25 tăng tốc v24 lên 3,5 lần hậu kỳ.
 - 12 cảnh: thêm khóa k5-k12, mỗi cảnh 121f/24fps tăng tốc 3x hậu kỳ = 20,16s.
+- v26 12 cảnh final: seed 51/49/51/52/51/51/53/45/45/45/52/45, mỗi cảnh 121f/24fps/1152x640 render ~7,5-7,7s peak 19,3GB, tăng tốc 3x hậu kỳ = 20,00s. Tỉ lệ đậu lần đầu 5/12, retake 3 vòng mới sạch khung giữa.

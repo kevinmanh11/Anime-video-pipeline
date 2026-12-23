@@ -24,6 +24,14 @@
 
 - Count the expected scenes against the finished keyframes before sending, then send the complete set in scene order with the prompt for each scene when the user asks for prompts. A set sent short or out of order forces the user to audit completeness instead of judging quality.
 
+## Plan scene density before rendering
+
+- Give each scene one action beat at its natural pace and derive the scene count from the target duration. Stretching one beat to fill a long clip reads as slow motion however smooth the frames are.
+
+- Add scenes or shorten the clip when the action feels slow, and treat a post speed change as a pace decision with its own result to check. Report the effective pace after any speed change, not only the rendered duration.
+
+- Count attempts against any cap the user sets for an experiment and stop and report at the cap. Vary one thing per attempt where practical so the comparison shows what helped, and keep the working surface unchanged when the user forbids new cells, files or controls for the test.
+
 ## Generate each frame from the previous one
 
 - Within one continuous scene, edit from the previous approved frame as the reference image instead of regenerating the whole scene from a text prompt. A fresh generation redraws every invariant and drifts.
@@ -48,9 +56,19 @@
 
 - Report what changed and what you verified stayed the same when you show the frames. Name any remaining flaw plainly instead of letting the user find it.
 
-## Verify the rendered joins
+## Verify the whole rendered clip
 
-- Extract and inspect frames at the start and end of each rendered segment and at every join before presenting the clip. Check for scale drift, duplicated props, morphed features and a held or repeated frame that makes the video pause at the join.
+- Extract and inspect frames across the whole timeline before presenting the clip, at least every second and at the start and end of each segment and every impact, transition and join. Checking only the start, middle and end misses effects and errors that appear for a second in between, and joins are where scale drift, duplicated props, morphed features and held frames that pause the video hide.
+
+- Zoom into the face and any moving feature on mid transition frames at full size. A blend or morph that looks clean at thumbnail size can still show a ghost double image there, so claim no ghost only after those frames pass.
+
+- Score the clip dimension by dimension when the user sets checkpoints, using their exact list. A useful default list is face, weapon or prop, outfit, action, rhythm, background, effects, strange errors, lock adherence and specs, each scored out of 10 with the total capped by the weakest dimension rather than averaged.
+
+- Lead the report with the weakest dimension and the timestamp that proves it. A clean average over a failed dimension is how a clip with one glaring error gets presented as ready.
+
+- Re-render from clean locks when the user asks to remove a generated effect or redo a segment, sweeping seeds if the effect keeps returning. Erasing the effect in post is a different method that can leave trails, so use it only when the user asks for it or agrees to it as the cheaper route, and label the result as a post edit with its own specs.
+
+- Check the locks themselves for the effect before re-rendering. A lock that already shows the unwanted effect teaches the model to reproduce it however the prompt forbids it.
 
 - Inspect the last seconds of each segment as closely as the first. Effects and subjects that should finish or disappear can return near the end, and a reset to the first frame can hide in the tail.
 

@@ -34,6 +34,10 @@
 
 - Check the layout at the real viewport, including a phone-sized one when the user works on a phone. Confirm there is no scrolling where none was wanted and no control is cut off or pushed below the fold.
 
+- Load the largest result the tool can show and confirm it does not overlap or cover the controls, with any spacing the user specified measured in the rendered layout. A result pane that covers the options only appears once real output is on screen, not in an empty tool.
+
+- Run one real job end to end through the interface before handover when the tool exists to produce output, such as one actual render. Controls that respond are not proof the job behind them completes.
+
 - Exercise file input with a real file of the type and size the user will supply, through the exact path they will use. An upload control that renders is not proof the uploaded file reaches the code that consumes it, and session state after a pause or reload is where that path breaks.
 
 - After removing a feature the user asked to drop, verify the remaining path works on its own and no stale control, label or error message still refers to the removed feature. A half-removed feature leaves the user hitting errors from code they asked to delete.

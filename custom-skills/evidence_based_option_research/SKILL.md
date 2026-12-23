@@ -2,7 +2,7 @@
 
 ## Filter by the hard constraints first
 
-- Use this method when the user asks what to choose, buy, register for or build on, and the answer depends on outside offers, prices, quotas, compatibility or terms that change over time.
+- Use this method when the user asks what to choose, buy, register for or build on, and the answer depends on outside offers, prices, quotas, compatibility or terms that change over time, or on what a repository or asset actually contains and exports.
 
 - Write down the hard constraints before searching, such as budget per month, required hardware or format, card or identity requirements, region, and whether the need is one-time or recurring. An option that fails a hard constraint is not a weaker option, it is not an option.
 
@@ -26,6 +26,22 @@
 
 - Give the source link for any claim about a policy change, quota or deadline in the same message that makes the claim. A claim the user has to ask a link for reads as hearsay however well researched it was.
 
+## Verify the artifact, not the preview
+
+- Give a separate verdict for each capability the user needs from a repository, tool or asset, such as mesh and face quality, rig, outfit swapping, animation, materials and shader, platform and licence. A yes on one capability says nothing about the others, and the missing one is usually the deciding one.
+
+- Treat a preview, screenshot or demo render as a claim about the exported file, not proof of it. Export or download the actual artifact where possible, parse what it contains such as joints, meshes, materials, textures and animation clips, and report what is absent as plainly as what is present.
+
+- Render the exported file itself on a bright neutral background with a close view of the face or key detail, and compare it beside the source at the same framing before scoring quality. A dark point cloud preview hides the subject, and beauty added by a custom renderer or background is not in the file unless it survives export.
+
+- Name what the source does at runtime that an export drops, such as toon shaders, outline, bloom, procedural face painting or code driven animation. Code that generates a character is not a character file, and recovering it means running the code, capturing the scene and exporting, with procedural motion baked by sampling it frame by frame.
+
+- Break any time estimate into those recovery steps and label each as measured or guessed. The user deciding whether extraction is worth it needs the cost of mesh, rig, clothes and animation separately, because animation is usually the expensive part.
+
+- Run a small timed test with pass and fail criteria before recommending deep investment, such as export succeeds, the face in the file matches the preview, an outfit change works, and a held prop grips correctly with feet on the ground. Report a failed gate as a failed gate, not as a near success.
+
+- Number the candidates and show a few comparable images of each at the same view and scale when the user must pick between repositories or assets. Unlabelled screenshots force the user to match pictures to names from memory.
+
 ## Rank harshly and show the weak point
 
 - Lead with the weakest point of the recommended option and of the whole plan, then the strengths. Separate measured numbers from estimates and vendor claims every time, and never present a vendor benchmark as a measured result.
@@ -44,6 +60,6 @@
 
 ## Alternatives for better results
 
-- Run one small measured test on the leading option before committing budget or a short-lived credit to it, such as one job on the new hardware tier. One measured run replaces a page of expected performance.
+- Run one small measured job on the leading provider before committing budget or a short-lived credit to it, such as one job on the new hardware tier. One measured run replaces a page of expected performance.
 
 - Ask the provider's support or community channel when eligibility for the user's region or identity documents is unpublished, and treat the option as blocked until they answer.

@@ -1,0 +1,7 @@
+file '/home/hatch/workspace/proactivity/maple_keyframe/maple_key.png'
+duration 0.5
+file '/home/hatch/workspace/proactivity/maple_keyframes_v2/maple_key2_5s.png'
+duration 0.5
+file '/home/hatch/workspace/proactivity/maple_keyframes_v2/maple_key3_10s.png'
+duration 0.5
+file '/home/hatch/workspace/proactivity/maple_keyframes_v2/maple_key3_10s.png'

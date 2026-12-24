@@ -18,6 +18,8 @@
 
 - Keep the controls the user asked for visible with plain labels and the defaults they set. Do not add headings, helper lines or extra buttons they asked to remove, and do not bury a basic option behind a tab they did not ask for.
 
+- Keep the scope the user named exactly, such as cutting one named part and not its neighbour, and show the inventory of items the tool holds, such as separately drawn parts, where the user can see it without asking.
+
 - Split long notebook or studio code into small, clearly named files that the visible cells or controls only call. A single long cell or file is where edits silently break unrelated controls.
 
 ## Exercise it yourself before handover
@@ -25,6 +27,8 @@
 - Run the finished tool live yourself before saying it is ready. A builder report, a code read or a page that merely loads does not prove the controls work.
 
 - Press play and watch the whole sequence, not just the first moment. Check that subjects actually move, in the intended direction and order, with a normal pose and head and limb orientation at full size.
+
+- Open every tab and mode yourself at the size the user will use, especially a newly added preview or movement tab. Confirm the subject is actually visible and moving there, because a tab that opens blank passes every code check and fails the first human look.
 
 - Work the editing path the way the user will. Add, remove and reorder segments or items, switch subject or scene while an item is selected and then edit, and confirm the edit lands on the selected subject only.
 

@@ -26,6 +26,16 @@
 
 - Treat polygons or cuts the user made by hand as the source of truth and apply them exactly. Score the result honestly even when it is worse, and name the structural cause, such as a rigid garment piece, instead of quietly reverting their edit.
 
+## Generate layers amodally, then audit by numbers
+
+- Have the image model draw each layer complete, including the regions other parts hide: back hair continued behind the torso, a lineless neck plug extended up behind the jaw, irises painted as full ellipses under the lids, brows completed behind bangs, and the clothing or hair behind a moving arm or prop. A layer that only contains what was visible at rest leaves a hole the moment it moves.
+- Generate face layers on a zoomed crop around the head and paste them back at the original coordinates. Small features generated on the full canvas drift and reframe; the zoomed crop cuts registration drift and doubles facial resolution.
+- Make closed eyes and mouth shapes by editing the whole face crop into the new state and cutting the changed pixels inside a feathered region clamped to the head interior. Generating a transparent patch separately misaligns it, and stray pixels above the lip shift the mouth anchor.
+- Extract a whole-character silhouette cutout first and clip every other layer to it, so invented pixels outside the character are removed while amodal fill inside the silhouette survives. Keep colour-locking off by default: copying master pixels onto lower layers prints ghost outlines of the layers above.
+- Audit before rigging, with numbers: real alpha per layer, holes under about 1.2% of layer area, per-layer registration drift, and a re-composite of all layers against the source at a mean difference around 1–2.5 out of 255. Regenerate only the failing layer, then rerun cleaning and audit from the start, because one layer's fix can regress another.
+- Guard the known failure spots deterministically: extend short neck plugs, strip stray islands above the mouth patch, and strip bright eyeshadow or skin out of the eye-white layer so an iris mask built from its alpha and brightness cannot bleed onto the lids.
+- Draw brows twice when bangs cover them, once in place and once at half alpha over the front hair, and give the nose its own foreground depth so it parallaxes when the head turns.
+
 ## Rig the face as attached layers
 
 - Split eyes, brows, nose and mouth into separate layers attached to the head movement, so expression changes never drag or blur the whole face. Draw mouth shapes for each speaking angle the rig uses, not only the front view.

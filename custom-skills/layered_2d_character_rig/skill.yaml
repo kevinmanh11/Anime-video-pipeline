@@ -1,0 +1,8 @@
+name: layered_2d_character_rig
+title: Layered 2D Character Rig
+description: Build and animate a layered 2D character rig from a still image with separated parts, drawn underlayers and attached face layers, verifying contact, flicker and expression defects frame by frame.
+category: Media
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active

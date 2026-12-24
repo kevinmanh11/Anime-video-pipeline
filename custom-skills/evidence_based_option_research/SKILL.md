@@ -2,7 +2,7 @@
 
 ## Filter by the hard constraints first
 
-- Use this method when the user asks what to choose, buy, register for or build on, and the answer depends on outside offers, prices, quotas, compatibility or terms that change over time, or on what a repository or asset actually contains and exports.
+- Use this method when the user asks what to choose, buy, register for or build on, and the answer depends on outside offers, prices, quotas, compatibility or terms that change over time, on what a repository or asset actually contains and exports, or on whether a route can produce the required output at the required rate.
 
 - Write down the hard constraints before searching, such as budget per month, required hardware or format, card or identity requirements, region, and whether the need is one-time or recurring. An option that fails a hard constraint is not a weaker option, it is not an option.
 
@@ -41,6 +41,18 @@
 - Run a small timed test with pass and fail criteria before recommending deep investment, such as export succeeds, the face in the file matches the preview, an outfit change works, and a held prop grips correctly with feet on the ground. Report a failed gate as a failed gate, not as a near success.
 
 - Number the candidates and show a few comparable images of each at the same view and scale when the user must pick between repositories or assets. Unlabelled screenshots force the user to match pictures to names from memory.
+
+## Test production claims against the required output
+
+- Convert a daily or monthly output target into the units production actually consumes before ranking routes, such as finished minutes, action minutes, frames at the output frame rate, shots, keeper rate and retakes. A route that is cheap per hour and too slow per finished minute loses.
+
+- Derive the break-even speed each option must beat, such as the longest render time per clip at which a cheaper machine still costs less per finished minute than a faster one. State that threshold before any rental or signup, so one measured run settles the choice.
+
+- Audit a social post, video or demo claim by what it actually shows. A tour of an interface, a catalogue of repositories or a finished clip with no input shown proves none of the pipeline, quota, watermark, region or commercial terms the claim rests on.
+
+- Check free tiers and hosted tools against the real workload in the user's region, including daily quota, watermark, commercial use and whether the output format matches. A generous headline quota that watermarks or forbids the intended use is not capacity.
+
+- Gate a hybrid plan with one small end-to-end test at final quality before scaling it, such as one minute mixing every production route the plan depends on. Throughput arithmetic on paper has no keeper rate until a real minute survives it.
 
 ## Rank harshly and show the weak point
 

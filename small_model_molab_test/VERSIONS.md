@@ -21,3 +21,5 @@
 - v22_ltx2b_1152_nosparks_seed44/45/46 — render lại không tia lửa; seed45 sạch nhất.
 - v24_20s_4canh_final.mp4 — 20,04s, 4 cảnh nối, 481 frame, 24fps, 1152x640.
 - v26_20s_12canh_final.mp4 — 20,00s, 12 cảnh, tăng tốc 3x.
+| v27_kaggle_12canh_nhanh.mp4 | 24fps, seed45-56, 1152x640, ~70s/cảnh T4, peak9.8GB |
+- v28_kaggle_60s_36canh.mp4 — 36 cảnh Kaggle T4, tăng tốc 3x, 1152x640, 24fps, 60,5s, seed 45-76, render 67,5-73,5s/cảnh, peak 9,8GB. Lỗi tia lửa/kiếm sáng/nhân vật trắng lặp mỗi vòng 12 cảnh, chưa retake, chưa chốt.

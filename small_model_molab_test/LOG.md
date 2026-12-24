@@ -145,3 +145,17 @@
 - 12 cảnh: thêm khóa k5-k12, mỗi cảnh 121f/24fps tăng tốc 3x hậu kỳ = 20,16s.
 - v26 12 cảnh final: seed 51/49/51/52/51/51/53/45/45/45/52/45, mỗi cảnh 121f/24fps/1152x640 render ~7,5-7,7s peak 19,3GB, tăng tốc 3x hậu kỳ = 20,00s. Tỉ lệ đậu lần đầu 5/12, retake 3 vòng mới sạch khung giữa.
 - Gói Kaggle 36 cảnh 60s đóng xong, chờ Steven chạy Kaggle.
+- Kaggle T4 OOM 14,51/14,56GiB do encoder resident; vá xả T5 sau mã hóa prompt.
+- Vá 2: không pipe.to(cuda) toàn bộ, chỉ transformer+VAE lên GPU, encoder CPU từ đầu.
+- Vá 4: mã hóa mọi prompt khi transformer còn CPU, xả encoder, rồi mới đưa transformer lên GPU.
+- Vá 5: xóa text_encoder sau encode để execution device theo transformer CUDA.
+- Kaggle T4 thật: cảnh1 67,5s, cảnh2 70,8s, cảnh3 71,0s, peak 9,8GB. 36 cảnh ước ~42 phút.
+- v27 Kaggle 12 cảnh đầu speed3 20,25s. QC giữa cảnh: cảnh3 tia lửa, cảnh10 kiếm phát sáng, cảnh12 nhân vật hoạt hình sai, bụi cảnh2/6/9.
+
+## 2026-12-24 Kaggle 36 cảnh / 60 giây (v28)
+- Render Kaggle T4 xong ALL_DONE, cell 2720,606 giây. 36 cảnh, mỗi cảnh 67,5–73,5 giây, peak 9,8GB, seed 45–56 / 55–66 / 65–76.
+- Vá quyết định: mã hóa mọi prompt trước khi transformer lên GPU, xả text encoder, pipe.text_encoder=None. Resident encoder và mã hóa từng cảnh đều OOM ~14,5GiB trên T4.
+- Tải đủ scene01–36 + results.json về clips/kaggle36/. Ghép tăng tốc 3x: clips/v28_kaggle_60s_36canh.mp4, 1152x640, 24fps, 1452 frame, 60,5 giây (giữ frame đầu trùng ở điểm nối).
+- QC frame giữa 36 cảnh: lỗi lặp theo vòng khóa — cảnh 3/15/27 tia lửa, 10/22/34 kiếm phát sáng, 12/24/36 nhân vật trắng hoạt hình sai hẳn, bụi nặng vài cảnh. Chưa retake.
+- Đã gỡ báo cáo mỗi phút sau khi xong.
+- 2026-12-24 13:04 Steven: tắt Kaggle; nhận định cần dây chuyền làm phim thật chi tiết rồi mới quay lại Kaggle. Đã soạn workspace/film_pipeline_detail/DAY_CHUYEN_LAM_PHIM_CHI_TIET.md dựa số đo T4 thật.

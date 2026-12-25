@@ -54,7 +54,7 @@ Do not render, fix, continue or stop the underlying work, and do not remove this
 
 - Use the channel the user named for status, such as a paired session log, while still acting in the surface they watch. Switching the status source without saying so reads as going dark.
 
-- Answer a why is this taking so long question with that stage breakdown and the measured elapsed time per stage. A single total with no breakdown leaves the user unable to tell a stuck step from normal overhead.
+- Answer a why is this taking so long or where is it question immediately, from the last confirmed state and with the stage breakdown and measured elapsed time per stage, instead of waiting for the next scheduled tick. Check the surface the user is watching for an error they can already see before reporting clean progress over it.
 
 ## Report only what the status proves
 

@@ -22,6 +22,8 @@
 
 - Convert headline amounts into usable units with taxes, fees and the actual rate for the required tier included. State what the amount buys in hours, clips or months at the user's real usage, and label every conversion that rests on an unmeasured speed as an estimate.
 
+- Convert per unit service costs, such as API cost per character or per scene, against the user's monthly budget before recommending a test. A cheap looking unit price that exceeds the whole budget on the first character is a failed constraint.
+
 - Check compatibility against the user's actual stack before counting an offer as usable. Name the variant or workaround each option needs and whether that path has been measured or only expected to work.
 
 - Give the source link for any claim about a policy change, quota or deadline in the same message that makes the claim. A claim the user has to ask a link for reads as hearsay however well researched it was.
@@ -29,6 +31,10 @@
 ## Verify the artifact, not the preview
 
 - Give a separate verdict for each capability the user needs from a repository, tool or asset, such as mesh and face quality, rig, outfit swapping, animation, materials and shader, platform and licence. A yes on one capability says nothing about the others, and the missing one is usually the deciding one.
+
+- Check release state and maturity before ranking a repository or model as usable. A tech report or demo with no weights, code, API, release or licence is not usable now however strong the claim, and a days-old repository with no issues, pull requests or releases carries unproven sample quality. Say plainly whether anyone has proven it, it was measured here, or it is only on paper.
+
+- Check the performing limits against the actual job, such as front view only, head turn range, locked legs, drawn poses for hands or no walking. A source that passes a dialogue gate can still fail action, and that limit belongs in the verdict, not a footnote.
 
 - Treat a preview, screenshot or demo render as a claim about the exported file, not proof of it. Export or download the actual artifact where possible, parse what it contains such as joints, meshes, materials, textures and animation clips, and report what is absent as plainly as what is present.
 
@@ -39,6 +45,8 @@
 - Break any time estimate into those recovery steps and label each as measured or guessed. The user deciding whether extraction is worth it needs the cost of mesh, rig, clothes and animation separately, because animation is usually the expensive part.
 
 - Run a small timed test with pass and fail criteria before recommending deep investment, such as export succeeds, the face in the file matches the preview, an outfit change works, and a held prop grips correctly with feet on the ground. Report a failed gate as a failed gate, not as a near success.
+
+- State what you did not run and why, such as code not cloned or executed, a demo not rendered or a file not parsed. Propose a free first gate, such as rendering the supplied sample, before any paid or long gate, so paper verdicts are labelled as paper.
 
 - Number the candidates and show a few comparable images of each at the same view and scale when the user must pick between repositories or assets. Unlabelled screenshots force the user to match pictures to names from memory.
 

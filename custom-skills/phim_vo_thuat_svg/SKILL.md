@@ -60,3 +60,7 @@ Xin ảnh (câu lệnh mẫu ở `nhan-vat/_muse/cau-lenh/`: nền trắng trơn
 ## Liên hệ mục tiêu của Steven
 
 Đây là trục CPU không GPU có sẵn nhân vật/động tác võ thuật chạy thật, bổ sung cho rig hanfu 2D (trần 6/10) và pi-H3 hero: hợp cảnh hành động toàn–bán thân số lượng lớn, nhưng phong cách phẳng hơn anime cận mặt pi-H3. Chưa có số đo sản lượng mp4/ngày trên máy Muse (chưa xuất theo luật), chưa chấm theo 10 checkpoint. Khi Steven bảo xuất mới đo fps/độ phân giải/thời gian render và báo đủ như thường lệ.
+
+## Bộ motion UAL của Steven (nạp 2026-12-24)
+
+85 clip UAL đã chuyển sang `clips/xa-dieu/lp-bv/mocap/UAL_*.json` bằng `tools/mocap-ual/chuyen-ual.py` (đọc mocap.zip, FK, 30fps); 30 động tác đăng ký trong thu-vien-don.json với mã `ual_*` qua `tools/mocap-ual/dang-ky.py`, chọn được trong tab Đạo diễn. Ưu tiên động tác `ual_*` hơn mocap Mixamo cũ theo luật bộ motion của Steven. Cảnh mẫu: `canh/dao-dien/ual-mau.json`.

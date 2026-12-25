@@ -24,13 +24,17 @@
 
 - Count the expected scenes against the finished keyframes before sending, then send the complete set in scene order with the prompt for each scene when the user asks for prompts. A set sent short or out of order forces the user to audit completeness instead of judging quality.
 
-## Plan scene density before rendering
+## Plan scene density and test scope before rendering
 
 - Give each scene one action beat at its natural pace and derive the scene count from the target duration. Stretching one beat to fill a long clip reads as slow motion however smooth the frames are.
 
 - Add scenes or shorten the clip when the action feels slow, and treat a post speed change as a pace decision with its own result to check. Report the effective pace after any speed change, not only the rendered duration.
 
 - Count attempts against any cap the user sets for an experiment and stop and report at the cap. Vary one thing per attempt where practical so the comparison shows what helped, and keep the working surface unchanged when the user forbids new cells, files or controls for the test.
+
+- Stay inside the stated purpose of a test. A test of whether a configuration fits a memory limit is not a quality test of a heavier model the user excluded, and pulling that model in answers a question nobody asked. Name the test question and its pass criteria before running, and check prior approvals and interfaces from earlier sessions before asking again or rebuilding them.
+
+- Never rerun a recipe that already failed unchanged at higher volume, with more seeds or scenes, and call it a fix. Change the cause or the structure, such as locks, model, resolution or scene split, or stop and report the ceiling with the evidence.
 
 ## Generate each frame from the previous one
 
@@ -82,7 +86,7 @@
 
 - Show or download each finished scene as it lands when the user asked to see scenes as they finish, instead of holding everything for one batch at the end.
 
-- Report the fps, seed, resolution and render time with every clip you deliver, plus the per-scene and total render time for a multi-scene set. A clip delivered without its specs cannot be reproduced, compared or retaken on purpose.
+- Report the fps, seed, resolution and render time with every clip you deliver, plus the per-scene and total render time for a multi-scene set, retake count and time, total machine time and seconds of finished video kept. A clip delivered without its specs cannot be reproduced, compared or retaken on purpose, and cost per usable second, not the fastest single render, is what decides whether a route can carry production.
 
 - Keep frame rate and motion pace separate when the user asks for faster movement. Raising fps or interpolating smooths motion without quickening it, so quicken the action in the prompt or render at a faster pace and speed the result up in post, and compare the interpolation time against rendering at the higher fps natively before choosing it.
 

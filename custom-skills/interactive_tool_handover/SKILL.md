@@ -14,6 +14,8 @@
 
 ## Build for live use
 
+- Build the interface first for a notebook or studio test, preset with the default image, prompt and options so the user can press run without assembling inputs. Show a progress bar, elapsed timer and current stage inside the interface itself for any long job, because chat updates alone leave the surface the user is watching looking frozen.
+
 - Put preview and editing on the same surface when the user adjusts positions, timing or options by hand. Making the user render or export just to see a change hides exactly the errors they are trying to fix.
 
 - Keep the controls the user asked for visible with plain labels and the defaults they set. Do not add headings, helper lines or extra buttons they asked to remove, and do not bury a basic option behind a tab they did not ask for.
@@ -22,11 +24,15 @@
 
 - Split long notebook or studio code into small, clearly named files that the visible cells or controls only call. A single long cell or file is where edits silently break unrelated controls.
 
+- Honor an explicit clean restart literally. Delete the old cells, controls and stale state and rebuild from the interface, instead of reopening the previous notebook or layering a new test on top of it. Preserve only the saved configuration the user told you to keep.
+
 ## Exercise it yourself before handover
 
 - Run the finished tool live yourself before saying it is ready. A builder report, a code read or a page that merely loads does not prove the controls work.
 
 - Press play and watch the whole sequence, not just the first moment. Check that subjects actually move, in the intended direction and order, with a normal pose and head and limb orientation at full size.
+
+- Verify each named part visibly moves between its extremes, legs included, by comparing frames or measuring displacement. Playback running is not proof of movement, and a part with no joint or separate piece has a structural limit to state plainly instead of implying a bone rig exists.
 
 - Open every tab and mode yourself at the size the user will use, especially a newly added preview or movement tab. Confirm the subject is actually visible and moving there, because a tab that opens blank passes every code check and fails the first human look.
 
@@ -40,11 +46,13 @@
 
 - Load the largest result the tool can show and confirm it does not overlap or cover the controls, with any spacing the user specified measured in the rendered layout. A result pane that covers the options only appears once real output is on screen, not in an empty tool.
 
-- Run one real job end to end through the interface before handover when the tool exists to produce output, such as one actual render. Controls that respond are not proof the job behind them completes.
+- Run one real job end to end through the interface before handover when the tool exists to produce output, such as one actual render or one scene. Controls that respond are not proof the job behind them completes, and when the user asked to test it themselves before a longer run, stop after that one unit and report instead of scaling up.
 
 - Exercise file input with a real file of the type and size the user will supply, through the exact path they will use. An upload control that renders is not proof the uploaded file reaches the code that consumes it, and session state after a pause or reload is where that path breaks.
 
 - After removing a feature the user asked to drop, verify the remaining path works on its own and no stale control, label or error message still refers to the removed feature. A half-removed feature leaves the user hitting errors from code they asked to delete.
+
+- Test the exact handover artifact in the form the user will open it. Download and unzip the package, or open the shared page fresh away from the development folder, and confirm every asset and layer loads with a count matching the inventory and no path that only resolves on your machine. A tool that works in its Space can still ship a package with missing layers.
 
 - Fix every break you find and rerun the failing path before handover.
 

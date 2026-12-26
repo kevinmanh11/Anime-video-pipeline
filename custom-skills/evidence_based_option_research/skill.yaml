@@ -1,6 +1,6 @@
 name: evidence_based_option_research
 title: Evidence Based Option Research
-description: Research and rank providers, tools, models, repositories, assets or offers against the user's hard constraints with verified terms, expiry, compatibility, production capacity per finished unit and the actual exported artifact, separating measured facts from vendor claims and estimates.
+description: Research and rank providers, tools, models, repositories, assets, effects or offers against the user's hard constraints including visual quality, with verified terms, expiry, compatibility, production capacity per finished unit and the actual exported artifact, separating measured facts from vendor claims and estimates.
 category: Work and knowledge
 include_in_prompt: true
 skill_improvement:

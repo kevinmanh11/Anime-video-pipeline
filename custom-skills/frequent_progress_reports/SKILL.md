@@ -48,7 +48,7 @@ Do not render, fix, continue or stop the underlying work, and do not remove this
 
 ## Keep a live session visible
 
-- Report in the chat at the cadence the user set for a live session they are watching, such as a remote notebook or browser task, even when there is no news. Silence while waiting for a handoff is what makes the user ask where things stand.
+- Report in the chat at the cadence the user set for a live session they are watching, such as a remote notebook or browser task, even when there is no news. Silence while waiting for a handoff is what makes the user ask where things stand. When the user is waiting on a repair or test round they demanded, send milestone updates without waiting to be asked, and scope any cadence they set to that job alone, removing it when the job ends instead of carrying it into other work.
 
 - Put the current stage, elapsed time in it, stages still remaining and next milestone in each live update, and report an error in the same update with whether you are restarting it or need the user. Never leave a stuck or failed step unmentioned until the user notices, and never quote the render or compute step time as the expected turnaround when setup, upload, model loading, queueing, download and quality checks take far longer.
 
@@ -72,7 +72,7 @@ Do not render, fix, continue or stop the underlying work, and do not remove this
 
 - Check whether a timed out run still delivered before sending a replacement report, so repair does not double report the same round.
 
-- Remove or disable the report job yourself in the same turn the user says stop or the worker handoff shows the job finished. Confirm the underlying worker and the reporter are both stopped when the user asked to stop the work itself.
+- As coordinator, remove or disable the report job in the same turn the user says stop or the worker handoff shows the job finished. Confirm the underlying worker and the reporter are both stopped when the user asked to stop the work itself.
 
 ## Available connectors
 

@@ -14,6 +14,8 @@
 
 - Keep a visible inventory of every separately drawn part with its layer order and pivot. The user should never have to ask where the parts list is, and a missing part is found in the inventory before it is found in the animation.
 
+- Follow a supplied asset sheet specification literally, including the exact piece count, rows and columns, view angles, expressions or mouth shapes, same scale, wide empty gaps and what must not appear. Distinguish what a reference image is for, since a layout and style reference for a new character must not be copied as the character, and an identity reference must keep its face and costume. Count the pieces in the generated result against the specification, and when sheets are generated in parallel, inventory the whole set for duplicates, missing rows and missing parts before calling the set complete. A sheet that looks right at a glance can still hold a duplicate piece and lack the one the rig needs.
+
 - Normalize scale from one upright reference figure. Measure its height and width and scale every generated pose or figure to exactly that size before compositing, then check joins for scale jumps. Generated poses drift in size, and mechanical shrinking of a wrongly proportioned pose does not fix it.
 
 ## Draw what movement will reveal

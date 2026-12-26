@@ -50,13 +50,17 @@
 
 - Number the candidates and show a few comparable images of each at the same view and scale when the user must pick between repositories or assets. Unlabelled screenshots force the user to match pictures to names from memory.
 
+- Treat visual quality as a hard constraint beside speed and size when the output is judged by eye, such as effects, characters or scenes. A measured fast and lightweight option that looks thin or cheap has failed, not passed with a caveat. Screenshot a gallery of the real output at its peak moments on a representative background and let the user judge before integrating it.
+
+- Check coverage of every range the job needs, such as close and ranged effects, and whether the output composites over the user's scene with alpha or an additive blend. When no single lightweight source is beautiful enough, say so and propose a layered stack, such as hand drawn sprite or cel layers with glow, distortion, impact frames and shake, that keeps the runtime light instead of presenting a thin code only set as beautiful.
+
 ## Test production claims against the required output
 
 - Convert a daily or monthly output target into the units production actually consumes before ranking routes, such as finished minutes, action minutes, frames at the output frame rate, shots, keeper rate and retakes. A route that is cheap per hour and too slow per finished minute loses.
 
 - Derive the break-even speed each option must beat, such as the longest render time per clip at which a cheaper machine still costs less per finished minute than a faster one. State that threshold before any rental or signup, so one measured run settles the choice.
 
-- Audit a social post, video or demo claim by what it actually shows. A tour of an interface, a catalogue of repositories or a finished clip with no input shown proves none of the pipeline, quota, watermark, region or commercial terms the claim rests on.
+- Audit a social post, video or demo claim by what it actually shows. A tour of an interface, a catalogue of repositories or a finished clip with no input shown proves none of the pipeline, quota, watermark, region or commercial terms the claim rests on. Check provenance before crediting a tool with a demo, because a curator pairing a finished clip with a repository, or a brief locked behind a follow or signup gate, is editorial packaging and not proof the repository made the clip or can reproduce its look.
 
 - Check free tiers and hosted tools against the real workload in the user's region, including daily quota, watermark, commercial use and whether the output format matches. A generous headline quota that watermarks or forbids the intended use is not capacity.
 
@@ -64,7 +68,7 @@
 
 ## Rank harshly and show the weak point
 
-- Lead with the weakest point of the recommended option and of the whole plan, then the strengths. Separate measured numbers from estimates and vendor claims every time, and never present a vendor benchmark as a measured result.
+- Lead with the weakest point of the recommended option and of the whole plan, then the strengths. Separate measured numbers from estimates and vendor claims every time, and never present a vendor benchmark as a measured result. Give an unconfirmed figure as a range with its source quality up front rather than a point number with a caveat after it, and sanity check it against the known scope, such as screen time, unit count or workload, before repeating it.
 
 - Pick the best supported route and commit to it instead of presenting every option as equal. Branch only when a measurement or the user's choice decides between routes, and name that deciding test.
 

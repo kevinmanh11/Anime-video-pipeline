@@ -12,11 +12,15 @@
 
 - Note the layout constraints the user set, such as one screen with no scrolling, controls on one side and the result on the other, phone use, or a default value. Treat each one as a requirement to verify, not a preference to approximate.
 
+- Record the exact delivery form the user chose, such as one single file, a folder opened through its `index.html`, a Space, or a notebook, with no server or port when they said none. These forms are not interchangeable, and the lightest form that keeps every feature is the target, not the lightest form that drops features to fit.
+
 ## Build for live use
 
 - Build the interface first for a notebook or studio test, preset with the default image, prompt and options so the user can press run without assembling inputs. Show a progress bar, elapsed timer and current stage inside the interface itself for any long job, because chat updates alone leave the surface the user is watching looking frozen.
 
 - Put preview and editing on the same surface when the user adjusts positions, timing or options by hand. Making the user render or export just to see a change hides exactly the errors they are trying to fix.
+
+- Make the first paint show the subject itself, head and body included, never a loading message standing in for it. Preload or bake in the default subject and the assets its first view needs, lazy load only what later tabs or modes need, and remove duplicated embedded assets that inflate the first load. Measure the time until the subject is visible, not the time until the page shell appears.
 
 - Keep the controls the user asked for visible with plain labels and the defaults they set. Do not add headings, helper lines or extra buttons they asked to remove, and do not bury a basic option behind a tab they did not ask for.
 
@@ -34,7 +38,7 @@
 
 - Verify each named part visibly moves between its extremes, legs included, by comparing frames or measuring displacement. Playback running is not proof of movement, and a part with no joint or separate piece has a structural limit to state plainly instead of implying a bone rig exists.
 
-- Open every tab and mode yourself at the size the user will use, especially a newly added preview or movement tab. Confirm the subject is actually visible and moving there, because a tab that opens blank passes every code check and fails the first human look.
+- Work every tab and mode yourself at the size the user will use, especially a newly added preview or movement tab. Confirm the subject actually moves there, because playback in one mode says nothing about a mode that opens blank or frozen.
 
 - Work the editing path the way the user will. Add, remove and reorder segments or items, switch subject or scene while an item is selected and then edit, and confirm the edit lands on the selected subject only.
 
@@ -52,7 +56,7 @@
 
 - After removing a feature the user asked to drop, verify the remaining path works on its own and no stale control, label or error message still refers to the removed feature. A half-removed feature leaves the user hitting errors from code they asked to delete.
 
-- Test the exact handover artifact in the form the user will open it. Download and unzip the package, or open the shared page fresh away from the development folder, and confirm every asset and layer loads with a count matching the inventory and no path that only resolves on your machine. A tool that works in its Space can still ship a package with missing layers.
+- Test the exact handover artifact in the form the user will open it, cold. Download and unzip the package, or open the shared page fresh away from the development folder, with no cache, at phone size when the user works on a phone, on a throttled slow network, and through the exact address form their device gets, with and without a trailing slash. Open every tab on that first visit and screenshot each one with the subject visible, and confirm every asset and layer loads with a count matching the inventory and no relative path that only resolves on your machine or from one entry address. A tool that works warm in its Space can still ship a package with missing layers, and a tab that only works after another tab loaded its assets fails the user who opens it first.
 
 - Fix every break you find and rerun the failing path before handover.
 

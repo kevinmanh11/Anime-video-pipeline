@@ -2,11 +2,11 @@
 
 ## Lock what must not change
 
-- Use this method whenever a video, GIF or image sequence is built from keyframe or storyboard images, or when the user asks to lock a scene before rendering.
+- Use this method whenever a video, GIF or image sequence is built from keyframe or storyboard images, when a pose chain is composited over a locked background, or when the user asks to lock a scene before rendering.
 
 - Write down the invariants before generating anything. Cover character and prop counts, distinctive features such as heads, markings, sails or weapons, clothing, camera angle, background, lighting and each subject size relative to a fixed anchor object in the scene.
 
-- Write down, per frame, the few elements allowed to move or change and the exact change each one makes. Everything not on that list stays identical, including subject scale, so a figure is never drawn larger in a later frame just to be easier to see.
+- Write down, per frame, the few elements allowed to move or change and the exact change each one makes. Everything not on that list stays identical, and subject scale changes only as a planned depth change on that list, so a figure is never drawn larger in a later frame just to be easier to see.
 
 - Get the keyframes approved before an expensive render when the user asked to lock or approve the scene first. Rendering from unapproved locks wastes the render on a scene the user would have rejected as stills.
 
@@ -35,6 +35,34 @@
 - Stay inside the stated purpose of a test. A test of whether a configuration fits a memory limit is not a quality test of a heavier model the user excluded, and pulling that model in answers a question nobody asked. Name the test question and its pass criteria before running, and check prior approvals and interfaces from earlier sessions before asking again or rebuilding them.
 
 - Never rerun a recipe that already failed unchanged at higher volume, with more seeds or scenes, and call it a fix. Change the cause or the structure, such as locks, model, resolution or scene split, or stop and report the ceiling with the evidence.
+
+## Probe an intermittent video tool before fanning out
+
+- Render one scene first when the video tool has been region blocked or intermittent before, even if it worked earlier the same day. Fan out to parallel scenes only after that first render actually returns a clip, because availability can flip between sessions and parallel calls then all fail the same way.
+
+- Stop at a lasting region or account restriction and do not retry the other scenes, reword prompts or try another route around it. Report plainly that no clip exists and therefore no fps, seed or resolution can be reported, keep the prepared locks and prompts, and offer the still image route instead.
+
+- Follow the user's pivot at once when they choose stills over video. A locked background with a generated pose chain is a different production method with its own checks below, not a degraded retry of the blocked render.
+
+## Build a pose chain over a locked background
+
+- Generate one empty locked background and the character poses separately on a plain key colour, then cut the poses out and composite them over the background. Cut by the fixed sheet grid when automatic segmentation merges touching hair, clothing or neighbouring figures, and inspect the cut edges at full size for colour fringe before compositing.
+
+- Check that the poses in a sheet actually differ where the action needs it before building. Near identical walk poses with unreadable legs produce gliding with a bob, however smooth the composite is, and details such as footwear can drift from the reference across a sheet.
+
+- Plan the choreography as one sequential chain of distinct poses and count the pose uses against the duration before generating. Reuse a pose only where repetition is natural, such as a walk cycle or a mirrored turn, and generate more sheets rather than looping a small set through a long clip.
+
+- Plan the blocking path across the whole scene before compositing, with waypoints in the foreground and background and on both sides. Scale the figure by depth, flip it to face its travel direction, and keep enough margin that hair and sleeves are not clipped at the frame edges. A character performing in the centre of the scene for the whole clip is a blocking failure even when every pose is good, so verify positions on a timestamped contact sheet.
+
+- Split the tempo by action group instead of running one pace throughout. Keep locomotion fast and continuous, and slow the featured action down so each form can be read.
+
+- Give each featured pose a clear hold, then a fast transition, then the next hold. Freeze position, scale, angle and motion effects during the hold, and concentrate all travel and crossfade into a few transition frames. Spreading the change evenly across the whole pose slot reads as slow drift and blur, and neither the hold nor the snap survives.
+
+- Match the output frame rate to the display the user will watch on, as a constant frame rate with each pose held for a whole number of frames, and verify the frame timestamps are evenly spaced. A higher frame rate than the display refresh judders when the display drops frames unevenly, so 120fps is not smoother than 60fps on a 60Hz screen. Add light motion blur or frame blending and use a widely hardware decoded codec so playback itself does not drop frames.
+
+- Test motion interpolation on one short featured segment before applying it to the whole clip, and check the interpolated frames for ghosting and warped clothing or hair. Report interpolated frames as estimated motion, not drawn poses, and compare the processing time against building at the target frame rate directly.
+
+- Check the delivered file size and playability for the format chosen. A full size 60fps GIF can reach tens of megabytes and open slowly on a phone, so keep a video master, deliver a smaller GIF when that is the requested form, and say which is which.
 
 ## Generate each frame from the previous one
 
@@ -78,7 +106,7 @@
 
 - Write the end state into the prompt as a finished result that occupies the frame, such as the broken object and settled dust with empty air where the effect was. A prohibition alone does not make an effect end, and a first frame that already shows the impact leaves the model to invent what follows it.
 
-- Trim duplicated held frames and overlap or crossfade joins when segments pause where they meet. The motion should read as one continuous shot unless the user asked for cuts.
+- Trim unintended duplicated held frames at segment joins and overlap or crossfade joins when segments pause where they meet. Deliberate pose holds inside a segment stay, and the motion should read as one continuous shot unless the user asked for cuts.
 
 - Re-render only the failing segment from corrected locks when a join or end frame breaks an invariant. Keep the segments that already pass, and retake independent scenes separately instead of chaining a retake through its neighbours.
 
@@ -88,7 +116,9 @@
 
 - Report the fps, seed, resolution and render time with every clip you deliver, plus the per-scene and total render time for a multi-scene set, retake count and time, total machine time and seconds of finished video kept. A clip delivered without its specs cannot be reproduced, compared or retaken on purpose, and cost per usable second, not the fastest single render, is what decides whether a route can carry production.
 
-- Keep frame rate and motion pace separate when the user asks for faster movement. Raising fps or interpolating smooths motion without quickening it, so quicken the action in the prompt or render at a faster pace and speed the result up in post, and compare the interpolation time against rendering at the higher fps natively before choosing it.
+- Record the time from the user's request to the delivered result in the project log as work happens, split into preparation, generation, build and export, and report that total with the clip. Render time alone hides the waiting and assembly the user actually experienced, and a failed or blocked attempt still gets its elapsed time recorded.
+
+- Keep frame rate and motion pace separate when the user asks for faster movement. Raising fps or interpolating smooths motion without quickening it, so quicken the action in the prompt or render at a faster pace and speed the result up in post.
 
 ## Available connectors
 

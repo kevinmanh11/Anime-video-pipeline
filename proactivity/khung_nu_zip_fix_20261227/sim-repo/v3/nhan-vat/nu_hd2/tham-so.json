@@ -1,0 +1,22 @@
+{
+ "ghepAnh": {
+  "file": "ao-moi",
+  "file2": "ao-moi60",
+  "fileSau": "g360-sau",
+  "mauVat": "#101014",
+  "an": {
+   "dau": 0,
+   "co": 1,
+   "coAo": 1,
+   "dai": 1,
+   "vat": 1
+  },
+  "hongQuan": 1,
+  "hongRong": 1.02
+ },
+ "quanDai": {
+  "bat": 1,
+  "aoDai": 0.38,
+  "hongVao": 0.65
+ }
+}

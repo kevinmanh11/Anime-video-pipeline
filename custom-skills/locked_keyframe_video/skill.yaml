@@ -1,6 +1,6 @@
 name: locked_keyframe_video
 title: Locked Keyframe Video
-description: Build AI video from locked keyframe images that stay consistent across frames and scenes against a character sheet, verifying every frame at full size and waiting for the user's lock before rendering.
+description: Build AI video or a pose chain GIF over a locked background from locked keyframe and pose images that stay consistent across frames and scenes, with sequential non-repeating poses, blocking across the scene, hold then fast transition tempo and output frame rate matched to the display.
 category: Media
 include_in_prompt: true
 skill_improvement:

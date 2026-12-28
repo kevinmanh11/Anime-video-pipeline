@@ -18,6 +18,10 @@
 
 - Normalize scale from one upright reference figure. Measure its height and width and scale every generated pose or figure to exactly that size before compositing, then check joins for scale jumps. Generated poses drift in size, and mechanical shrinking of a wrongly proportioned pose does not fix it.
 
+- Audit the inherited character frame against a named outfit before recolouring it. List what the frame itself supplies, such as lower body garment, sleeve shape, shoes, hair length and the separate sitting or lying image sets, and check each against what the user named. A recoloured skirt frame is still a skirt however modern the top sheet is, so when the named outfit needs trousers, fitted sleeves or modern shoes the frame cannot supply, build or adapt a frame that can, and say so before generating sheets. Check the join where the top ends against where the lower garment starts in standing, walking and sitting poses, because a top normalised to the waist over lower trousers leaves a bare hip gap no sheet redraw can close.
+
+- Check the assembly pipeline constraints on the source sheets before generating them, such as hair styles its mouth or face processing can handle, and follow the working sample the pipeline ships with. A sheet that looks right can still stop the build at a processing step, and redrawing it to the sample style is cheaper than discovering that after the full set exists.
+
 ## Draw what movement will reveal
 
 - Draw an underlayer patch behind every moving part before animating, covering the hair, clothing and body the part hides at rest. A part cut from a flat image leaves a hole where it used to sit, and moving it must never erase what was behind it.

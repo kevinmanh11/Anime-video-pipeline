@@ -58,6 +58,12 @@
 
 - Test the exact handover artifact in the form the user will open it, cold. Download and unzip the package, or open the shared page fresh away from the development folder, with no cache, at phone size when the user works on a phone, on a throttled slow network, and through the exact address form their device gets, with and without a trailing slash. Open every tab on that first visit and screenshot each one with the subject visible, and confirm every asset and layer loads with a count matching the inventory and no relative path that only resolves on your machine or from one entry address. A tool that works warm in its Space can still ship a package with missing layers, and a tab that only works after another tab loaded its assets fails the user who opens it first.
 
+- When the package is meant to unzip over an existing project, simulate that exact unzip into a copy of the target root before handover and confirm every file lands where the tool looks for it. A package nested one folder too deep unzips cleanly and still leaves the new work invisible, so check the archive root itself, keep it flat against the stated target folder, and name any existing file the package overwrites together with the revision your version was based on, so the user can compare before replacing newer work of their own.
+
+- Check that every asset a scene, tab or preset references actually exists inside the package or repository, and search the code for hardcoded paths from one operating system or one machine. A tool that runs where it was built can still fail every scene elsewhere on one missing referenced file or one fixed browser path, and that only shows when you run it away from its home folder.
+
+- When fetching a large repository or asset set file by file through an API to test it, prefer one archive download, and otherwise fetch in a single stream with the subset needed to run first and a size check that lets an interrupted fetch resume. Parallel per file fetching can trip a rate limit after a few dozen files and leave neither the tool nor the test runnable, while the prioritised single stream finishes the part that matters first.
+
 - Fix every break you find and rerun the failing path before handover.
 
 ## Hand over with what you actually checked

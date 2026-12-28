@@ -1,0 +1,13 @@
+# Nguồn chính đã đọc qua web index 2026-12-28 (index, trừ Rice mở trực tiếp)
+- Rice official: https://www.live2d.com/en/learn/sample/rice-glassfield/ — sideways fighting game, Extension Interpolation summoning circle, Inverted Mask forelock/flame, features list, .cmo3/.can3/.moc3, sample license <10M yen, FREE cannot save PRO file. Không thấy số 96 parameter, không thấy walk.
+- Cubism diagrams/deformer/physics/skinning/blend/inverted: docs.live2d.com các URL trong report.
+- Inochi: github Inochi2D/inochi2d BSD-2, docs FAQ PSD WIP, incompatible Live2D, animation 0.8; Creator 0.8.6 Sep 2024, push Jun 2025, 0.9 overhaul.
+- AnimeEffects GPL3 Win/Mac/Linux, v1.7 Aug2025, PSD/ORA, export video/PNG via FFmpeg, no runtime.
+- See-through Apache2, 23 layers PSD only, 12-16GB VRAM, 8GB NF4/blockswap, weights OpenRAIL++ theo repo phụ.
+- Anime2.5DRig MIT browser PSD auto-rig, no moc3.
+- PSD2Live/Auto_Vtb GPL claim cmo3/moc3, front presets; kirie MIT Dec2026 claim moc3, cần image model/agent; Textoon paper.
+- Spine Essential $69 no mesh/IK, Pro $379; CLI image/video cần OpenGL/windowing.
+- DragonBones runtime MIT, editor legacy, LoongBones successor.
+- pixi-live2d-display MIT wrapper, Core proprietary; live2d-py MIT wrapper, Core separate, Linux claim.
+- nizima ACTION: browser editor import moc3, keyframe parameter, bake physics; không phải pack walk ngang.
+- itch side sprite packs: walk/attack thật nhưng sprite/pixel, không phải Live2D.

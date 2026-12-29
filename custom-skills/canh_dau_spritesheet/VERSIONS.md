@@ -1,0 +1,34 @@
+# Versions
+- v01_dau_nam_nu_spritesheet_960x540_60fps.mp4 — bản đầu, còn mảnh pose lạ và speed-line thô.
+- v02_dau_nam_nu_spritesheet_960x540_60fps.mp4 + v02_..._640x360_30fps.gif — bản giao, đã sửa các lỗi trên.
+- v04_dau_cheo_cham_kiem_960x540_60fps.mp4 + GIF 640×360 30fps — bản giao: góc chéo thật theo chiều sâu, binh khí chạm nhau.
+- v05_dau_chung_khung_960x540_60fps.mp4 — bản giao: hai người vẽ chung một ảnh từng nhịp, vị trí khớp nền.
+- v06_dau_cap_phong_xanh_960x540_60fps.mp4 — bản giao: cặp đấu phông xanh ghép nền chéo.
+- v07_dau_khoa_goc_cheo_960x540_60fps.mp4 — khóa góc, tư thế còn nhảy.
+- v08_dau_vi_dong_tac_khoa_size_960x540_60fps.mp4 — bản giao: 32 vi động tác, khóa kích thước nhân vật.
+- v09_dau_vi_dong_tac_lien_mach_960x540_60fps.mp4 — bản giao: đăng ký vị trí liền mạch giữa các sheet.
+- v10_nhom_chay / v10_nhom_vung_kiem / v10_nhom_kiem_cham _960x540_60fps.mp4 — 3 nhóm động tác.
+- v11_nhom_chay_2goc_phong_to_thu_nho + v11_nhom_vung_kiem + v11_nhom_kiem_cham _960x540_60fps.mp4
+- v12_nhom_chay_dung_goc_960x540_60fps.mp4 — chạy đúng góc.
+- v13_chay_theo_diem_danh_dau_960x540_60fps.mp4
+- v14_chay_theo_diem_danh_dau_960x540_60fps.mp4 — sửa neo chân theo điểm đánh dấu.
+- v15_chay_toa_do_anh_dat_960x540_60fps.mp4
+- v16_chay_chu_ky_chan_960x540_60fps.mp4
+- v17_chay_thu_chan_khoa_kiem_960x540_60fps.mp4
+- v18_dau_chinh_dien_nen_chinh_dien_960x540_60fps.mp4
+- v19_dau_chinh_dien_nhip_dung_cham_960x540_60fps.mp4
+- v20_don_4_khung_duong_kiem_960x540_60fps.mp4
+- v21_hai_nguoi_cung_ra_don_960x540_60fps.mp4
+- v22_sau_dong_tac_960x540_60fps.mp4
+- v23_don_doi_toc_do_cao_960x540_60fps.mp4
+- v24_cham_xong_vung_tiep_960x540_60fps.mp4
+- v25_muoi_bon_dong_tac_nu_thang_960x540_60fps.mp4
+- v26_chay_dau_125_am_thanh_960x540_60fps.mp4
+- v26_chay_dau_125_am_thanh_960x540_60fps.mp4
+- v28_chay_dau_15_11_dong_tac_960x540_60fps.mp4
+- v29_chay15_dau2_vung_kiem_960x540_60fps.mp4
+- v30_canh_cuoi_cham_kich_tinh_960x540_60fps.mp4
+- v31_dau_nhanh15_dam_cham_nua_960x540_60fps.mp4
+- v33_thu_the_1s_tieng_nho_960x540_60fps.mp4
+- v34_dau_nhanh_gap_doi_960x540_60fps.mp4
+- v36_nhip_3_nghi_4_nghi_cuoi_slowmo_960x540_60fps.mp4

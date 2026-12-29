@@ -34,7 +34,11 @@
 
 - Check release state and maturity before ranking a repository or model as usable. A tech report or demo with no weights, code, API, release or licence is not usable now however strong the claim, and a days-old repository with no issues, pull requests or releases carries unproven sample quality. Say plainly whether anyone has proven it, it was measured here, or it is only on paper.
 
-- Check the performing limits against the actual job, such as front view only, head turn range, locked legs, drawn poses for hands or no walking. A source that passes a dialogue gate can still fail action, and that limit belongs in the verdict, not a footnote.
+- Check the performing limits against the actual job, such as head turn range, locked legs, drawn poses for hands or no walking. A source that passes a dialogue gate can still fail action, and that limit belongs in the verdict, not a footnote.
+
+- Classify how a character asset actually moves from its files before ranking it, separating a bone or part rig that can be reposed, a frame by frame sprite sheet, a deformer that only warps one drawing, and a whole image tilt, bob or scale. Animation count alone does not make a sprite sheet rigged, and a style the user excluded, such as pixel art or chibi proportions when normal proportion anime was named, fails the hard constraint however many actions it ships. When rigged movement is the requirement, drop sprite and whole image substitutes instead of presenting them as near equivalents, and name the mechanism in the verdict.
+
+- Prove a rig candidate at the angles and depth the job needs, not only front facing. Render or inspect front, angled or side, and three quarter movement toward or away from camera where relevant, and check named parts bend and displace independently, such as knees, elbows and the weapon arm. A frontal clip or a character that only leans as one picture has not proven the movement the user asked for.
 
 - Treat a preview, screenshot or demo render as a claim about the exported file, not proof of it. Export or download the actual artifact where possible, parse what it contains such as joints, meshes, materials, textures and animation clips, and report what is absent as plainly as what is present.
 

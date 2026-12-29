@@ -1,0 +1,52 @@
+# Cảnh đấu nam nữ — spritesheet, nền khóa góc chéo
+
+## 2026-12-29
+- Yêu cầu của Steven: “Tạo 1 cảnh mới hoàn toàn xem nào. Góc nhìn chéo, 2 nhân vật nam nữ di chuyển lại gần, chiến đấu. Áp dụng công thức của Spritesheet”.
+- Công thức áp dụng: 1 nền trống khóa cứng góc chéo 30° (sân đá tre trúc, đình bên trái), nhân vật tách lớp từ spritesheet 4 pose/move trên nền xanh, cắt theo lưới cột, chuẩn hóa scale theo trung vị chiều cao từng sheet, pose giữ–chuyển nhanh, di chuyển bằng code, tia lửa/bụi hoa/rung khung bằng code.
+- Chia tạo song song: 4 chat × 1 sheet (nam chạy, nam chém, nữ chạy, nữ đỡ-phản đòn) + nền tạo ở chat chính cùng lúc. Tổng 5 ảnh 1152×640.
+- QC sheet: nhân vật đồng nhất tốt trong từng sheet, pose tách rõ, không dính nhau; sheet nữ đấu nhân vật nhỏ hơn trong khung nên chuẩn hóa scale khi ghép. Nữ lật ngang để đối mặt nam.
+- Kịch bản 8 giây: chạy lại gần → thủ thế → va kiếm 1 → nữ phản đòn → tách ra → lao vào lần 2 → va kiếm lớn giữ impact → đáp đất thủ thế cuối.
+- v01: dựng 104,6 giây, GIF 33MB quá nặng; QC thấy mảnh pose hàng xóm lọt vào ô nữ đấu, speed-line trắng thô, rung khung lộ mép đen.
+- v02: giữ thành phần liên thông lớn nhất mỗi ô để bỏ mảnh lạ, bỏ speed-line, nền overscan chống lộ mép khi rung, giãn khoảng cách va kiếm, tia lửa nhỏ lại. Dựng 79,0 giây. MP4 960×540 60fps 8 giây 3.096.803 byte; GIF phụ 640×360 30fps 9.263.005 byte.
+- Steven sửa: “Cảnh đánh nhau cần phải chân thực, binh khí chạm nhau. Mà tôi bảo là góc chéo mà”. v01/v02 sai trục: nền chéo nhưng nhân vật nghiêng ngang đối đầu như sân khấu, kiếm không chạm đúng điểm.
+- v04 làm lại: nền sân đá góc cao chéo, nam tiền cảnh dưới-trái tiến vào sâu trên-phải (nhỏ dần), nữ hậu cảnh trên-phải tiến về gần dưới-trái (lớn dần), pose ba phần tư. Tạo mới 6 ảnh: nền + 4 sheet chéo + 1 sheet nữ tiến sửa lỗi hai kiếm.
+- Lỗi cắt lưới ô làm cụt lưỡi kiếm vươn sang ô bên; sửa bằng cắt 4 thành phần liên thông lớn nhất trên toàn sheet. Kiểm crop va kiếm: hai lưỡi chạm/cắt nhau đúng điểm tia lửa ở cả hai lần va chính.
+- v04 dựng 81,6 giây: MP4 960×540 60fps 8 giây 3.183.693 byte; GIF 640×360 30fps 10.026.133 byte.
+- Steven sửa tiếp: vị trí đứng chưa khớp nền; cảnh đánh nhau phải vẽ hai người chung một ảnh lúc va chạm, không ghép lớp.
+- v05: vẽ lại 12 khung cảnh đầy đủ hai người chung khung qua 3 chat song song, khóa nền/chân chạm đá/bóng tiếp xúc/tỉ lệ theo chiều sâu chéo. Va chạm ở nhịp 4, 6, 9 là ảnh vẽ chung, kiếm chạm một điểm tóe lửa. Dựng giữ khung + đẩy máy chậm + chuyển mờ 8 frame + rung/chớp tại va chạm: 628 frame, 10,47 giây, MP4 960×540 60fps.
+- Steven chốt: góc ổn, không vẽ người+nền nữa; phông xanh, 1 ảnh nhiều tư thế nối tiếp 2 người chiến đấu rồi ghép vào nền.
+- v06: 4 sheet phông xanh, mỗi sheet 4 tư thế cặp hai người chung tư thế (16 tư thế), cắt ô 2x2, khử xanh, ghép nền sân chéo, vị trí/tỉ lệ đặt theo nền, bóng tiếp xúc, rung/chớp tại va chạm. Dựng ống trực tiếp 10,7 giây (trước 102 giây): MP4 960x540 60fps 480 frame 8 giây.
+- Steven sửa: động tác thay đổi thật ít để thấy vung kiếm, không chuyển cảnh; khóa cứng kích thước nhân vật như skill SpriteCast.
+- v07 khóa góc chéo nền trống + cặp phông xanh nhưng tư thế nhảy.
+- v08: 8 sheet x 4 = 32 tư thế vi động tác nối tiếp (tiếp cận, lấy đà nam, chém nam, va chạm, lấy đà nữ, phản đòn, tách ra, thủ thế), chuẩn hóa theo chiều cao nhân vật nam mục tiêu 305px theo trung vị từng sheet, neo chân nam cố định (330,528). Chiều cao nam sau khóa đa số 294-315px. MP4 960x540 60fps 480 frame 8 giây, dựng 6,7 giây.
+- Steven: vị trí không liền mạch vẫn bị nhảy. Đo: trong sheet liền, nhưng ranh giới sheet nữ nhảy 40-80px do mỗi sheet vẽ khoảng cách cặp khác nhau; neo chân nam không đủ.
+- v09: đăng ký vị trí từng sheet theo tư thế cuối sheet trước bằng tối ưu trùng mặt nạ alpha (dịch sheet 2-8 lần lượt +58/+18, +82/+4, +66/+18, +100/+22, +100/+30, +84/+28, +96/+22 px), giữ khóa chiều cao nam 305px, chuyển mờ 3 frame giữa tư thế. MP4 960x540 60fps 477 frame 7,95 giây.
+- Steven tách 3 nhóm động tác: 1 chạy, 2 vung kiếm, 3 kiếm chạm nhau; nhóm 3 nhất định vẽ 2 người chung tư thế, chạy/vung kiếm khóa góc là được.
+- v10: mỗi nhóm 2 sheet x 4 = 8 vi tư thế, khóa chiều cao nam 305px, đăng ký vị trí sheet 2 theo sheet 1, clip lặp 3 vòng. Nhóm kiếm chạm hai người vẽ chung, kiếm chạm tóe lửa.
+- Steven sửa nhóm chạy: giống v04, hai người từ 2 góc khác nhau chạy lại gần, ở xa thu nhỏ, lại gần phóng to; cảnh đánh nhau hai người đứng giữa sân.
+- v11 chạy: tách riêng nam/nữ khỏi tư thế cặp, nam tiền cảnh dưới-trái cao 365px chạy vào giữa thu còn 292px, nữ hậu cảnh trên-phải cao 165px chạy về giữa phóng to 245px, gặp nhau giữa sân. Vung kiếm/kiếm chạm đặt lại giữa sân.
+- Steven: vẽ lại cảnh chạy cho đúng góc. v12 vẽ riêng nam quay lưng ba phần tư chạy vào sâu + nữ mặt ba phần tư chạy về gần, mỗi người 8 tư thế, xa nhỏ gần to, gặp giữa sân.
+- Steven đánh dấu nền: 1,2 nữ; 3,4 nam; làm trước cảnh chạy rồi dừng lại.
+- v13 chạy theo điểm: nữ 1(805,157,h140)->2(654,258,h215), nam 3(266,467,h360)->4(574,305,h260) trên khung 960x540, giữ khung cuối 1 giây. Dừng chờ Steven.
+- Steven đặt vị trí bằng tool HTML (zoom slider, kéo chuột): Nu1(786,292,92) Nu2(713,358,126) Nam3(461,584,274) Nam4(631,423,144) trên 1152x640.
+- v15 chạy đúng tọa độ/kích thước anh đặt, giữ khung cuối 1 giây, dừng chờ.
+- Steven: dáng chân chạy thiếu tự nhiên. v16 vẽ lại chu kỳ chân theo Jog_Fwd_Loop bộ motion của Steven: contact/down/passing/airborne đổi chân, gấu áo nâng lộ rõ hai chân/gối/ủng, đổi tư thế mỗi 6 frame, giữ nguyên tọa độ anh đặt.
+- Steven: chu kỳ chân còn pha thu chân; vị trí kiếm thay đổi sau mỗi bước. v17 chu kỳ 10 pha gồm thu chân, khóa cứng kiếm tay phải ngang hông mũi chĩa xuống sau 45 độ mọi pha, 12 tư thế/người, đổi mỗi 5 frame, giữ tọa độ anh đặt.
+- Steven chốt cảnh chạy, cắt sang chiến đấu xoay máy chính diện; background phải xoay chính diện. v18 nền sân chính diện mới, cặp đấu chính diện giữa sân.
+- Steven: tại điểm chạm dừng lâu hơn rồi mới chuyển động tác, ít nhưng chất, có nhịp. v19 chọn 13 tư thế chất, giữ thủ 36f, lấy đà 24f, vung 8f, DỪNG CHẠM 54f (0,9s) rung 6f đầu, ép kiếm 24f, bật ra, nữ phản đòn tương tự, chạm 2 dừng 54f.
+- Steven: nhịp trước chạm nhanh hơn, thêm khung trung gian đỡ giật; 1 động tác 4 khung giơ lên/bắt đầu vung/vung mạnh có đường kiếm/chạm nhau. v20 đòn nam + đòn nữ đúng 4 khung, giữ giơ 18f, bắt đầu vung 6f, vung mạnh đường kiếm 4f, chạm dừng 54f.
+- Steven: 2 người cùng ra đòn, bỏ bắt đầu vung 6f. v21 cùng giơ 18f, cùng vung mạnh hai đường kiếm 4f, chạm dừng 54f, ép/bật 24f.
+- Steven chốt động tác 1, tạo 5 động tác khác. v22 gồm 6 động tác: bổ chéo, đâm thẳng, chém ngang, hất lên, xoay người, nhảy bổ; mỗi đòn giơ 18f/vung mạnh đường kiếm 4f/chạm dừng 54f/bật 24f.
+- Steven: 2 người đừng cùng động tác; tăng tốc chỉ dừng lúc chạm. v23 sáu đòn đối chiêu khác nhau, giơ 6f/vung 3f/chạm dừng 54f/bật 8f.
+- Steven: sau chạm thừa 1 khung, chuyển hẳn sang vung tiếp theo. v24 bỏ recoil/thế thủ giữa đòn, chạm dừng 54f xong vào thẳng giơ/vung đòn sau.
+- Steven: tăng 10-20 động tác, 2 cuối nữ thắng đấm trúng nam, nam ngã kiếm rời tay, nữ thu kiếm. v25 14 động tác: 12 đòn đối + nữ đấm trúng + nam ngã/thu kiếm giữ cuối 2s.
+- Steven: nhịp nhanh 1,25, ghép clip chạy với clip đấu, bổ sung âm thanh. v26 chạy v17 + đấu v25 tăng 1,25x, âm thanh tổng hợp bước chân/gió/vung/chạm kiếm/đấm/ngã/thu kiếm theo mốc đòn.
+- Steven: nhịp nhanh 1,25, ghép clip chạy với clip đấu, bổ sung âm thanh. v26 chạy v17 + đấu v25 tăng 1,25x, âm thanh bước chân/gió/vung/chạm kiếm/đấm/ngã/thu kiếm theo mốc đòn.
+- Steven: chạy nhanh 1,5; đấu nhanh 1,5 so với đầu, bỏ 2-3 động tác. v28 chạy 1,5x + đấu 11 động tác 1,5x + âm thanh chỉnh mốc.
+- v28 bản cuối: chạy 1,5x, đấu 1,5x bỏ 3 động tác còn 11, âm thanh chỉnh mốc gồm crossfade.
+- Steven: đấu nhanh x2, thêm tiếng vung kiếm. v29 chạy 1,5x đấu 2x, mỗi đòn hai lớp tiếng vung nam/nữ lệch nhau.
+- Steven: riêng cảnh cuối chậm lại tăng kịch tính. v30 đấu x2, cảnh ngã/thu kiếm 0,7x, âm thanh kéo dài theo.
+- Steven: đấu nhanh 1,5 lần hiện tại, từ đấm trúng nam chậm một nửa. v31 đấu x3, từ đấm x1,5.
+- Steven: tiếng chạy khác âm lượng nhỏ, đấu cứ 2-3 động tác thủ thế 1s, tiếng chạm nhỏ. v33 lá/bước nhẹ nhỏ, thủ thế 1s sau đòn 3 và 6, chạm kiếm nhỏ.
+- Steven: mỗi nhịp đấu nhanh gấp đôi nữa. v34 đấu x6, từ đấm x3, thủ thế còn 0,5s theo tỉ lệ.
+- Steven: hơi nhanh, nhanh chỉ 1,5; nhịp chạy / đánh 3 nghỉ 1s / đánh 4 nghỉ 1s / cuối đấm slowmo ngã thu kiếm chậm. v36 đấu x4,5, nghỉ đúng 1s, từ đấm 0,75x.

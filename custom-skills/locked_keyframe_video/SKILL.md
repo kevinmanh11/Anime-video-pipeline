@@ -64,6 +64,28 @@
 
 - Check the delivered file size and playability for the format chosen. A full size 60fps GIF can reach tens of megabytes and open slowly on a phone, so keep a video master, deliver a smaller GIF when that is the requested form, and say which is which.
 
+- Count generated images per conversation when delegating sheet generation in parallel. Image tools can cap generations per conversation, and retrying inside a capped conversation fails every call the same way. Open a fresh conversation for the next batch, keep each batch at or under the observed cap, and record the count so a capped batch is recognised at once instead of retried.
+
+## Keep choreography continuity across sheets and angle changes
+
+- Write a continuity ledger before generating action sheets, one line per character per beat. Record screen side, facing and gaze direction, travel direction, which hand holds each prop, which hand strikes, blocks or sheathes, and the foot anchor and figure height at the start and end of the beat. Check every sheet against the ledger at full size before compositing, because a prop that changes hands between running and fighting, or a strike thrown with the prop hand, is invisible in a thumbnail and obvious in motion.
+
+- Keep a held prop in the same hand through locomotion, fighting and sheathing unless the choreography names a hand change as its own beat. When a character strikes or sheathes while holding a prop, use the other hand unless the beat says otherwise, and state the hand and its direction in the generation prompt for that beat.
+
+- Draw contact between two characters in one shared image, with both figures in the same pose space, so weapons or limbs actually meet. Compositing separately drawn fighters rarely lines up at the contact point. Solo locomotion and solo swings can stay as separate sheets at the locked angle, and opponents should counter with different moves rather than mirroring the same move at each other.
+
+- Register positions across sheet boundaries before delivery. The last pose of one sheet and the first pose of the next must share the same foot anchor and figure height unless the beat moves them, and any jump in pixels at the seam gets fixed in the composite rather than explained. Measure the anchor and height on both sides of every seam.
+
+- Choreograph retreat and re-engagement as travel, not as a cut or a turn. After an exchange, each character glides back in opposite directions while keeping gaze on the opponent, then glides back in, with no scene cut and no turned away facing. Flip an existing retreat pose when the direction is wrong instead of redrawing a figure that looks away.
+
+- Treat an angle change as the same place seen from another side, never as a new place. List the landmarks that must persist across the frontal and angled views and where each one sits in both, and reject a view where the building type or terrain changes, such as a row of houses becoming a cliff or a three sided house. Lock the running angle too, so figures travel along the ground plane instead of rising into the air.
+
+- Treat zoom as a camera move on the same background at a named beat, not as a redraw. Move the character within reach of what they strike first, then zoom, then land the impact, such as a chase reaching a wall before the punch that breaks it, and keep subject positions unchanged across the zoom. When an impact changes the environment, swap only the background state at the same framing and keep that changed state for the rest of the scene, with no cut back to the intact background.
+
+- Whitelist ambient motion layer by layer. Name which layers move and how fast, such as clouds drifting very slowly or grass swaying in place, and lock everything else, such as mountains, rocks and the ground under the feet. Sway in place and translation across the frame are different motions, and a locked layer that slides breaks the scene.
+
+- Check figure height before, during and after a featured action against the depth path. Height follows depth only, so a figure that grows for the action and shrinks again after it pops even when each frame looks fine alone. Stop locomotion before a stationary action such as shooting, and keep the height it stopped at.
+
 ## Generate each frame from the previous one
 
 - Within one continuous scene, edit from the previous approved frame as the reference image instead of regenerating the whole scene from a text prompt. A fresh generation redraws every invariant and drifts.
@@ -116,7 +138,7 @@
 
 - Report the fps, seed, resolution and render time with every clip you deliver, plus the per-scene and total render time for a multi-scene set, retake count and time, total machine time and seconds of finished video kept. A clip delivered without its specs cannot be reproduced, compared or retaken on purpose, and cost per usable second, not the fastest single render, is what decides whether a route can carry production.
 
-- Record the time from the user's request to the delivered result in the project log as work happens, split into preparation, generation, build and export, and report that total with the clip. Render time alone hides the waiting and assembly the user actually experienced, and a failed or blocked attempt still gets its elapsed time recorded.
+- Record the time from the user's request to the delivered result in the project log as work happens, split into preparation, image generation, build and export, and report that total with the clip, image generation time included. Render or assembly time alone hides the generation and waiting the user actually experienced, and a failed or blocked attempt still gets its elapsed time recorded.
 
 - Keep frame rate and motion pace separate when the user asks for faster movement. Raising fps or interpolating smooths motion without quickening it, so quicken the action in the prompt or render at a faster pace and speed the result up in post.
 

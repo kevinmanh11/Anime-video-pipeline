@@ -18,7 +18,13 @@
 
 - Build the interface first for a notebook or studio test, preset with the default image, prompt and options so the user can press run without assembling inputs. Show a progress bar, elapsed timer and current stage inside the interface itself for any long job, because chat updates alone leave the surface the user is watching looking frozen.
 
-- Put preview and editing on the same surface when the user adjusts positions, timing or options by hand. Making the user render or export just to see a change hides exactly the errors they are trying to fix.
+- Put preview and editing on the same surface when the user adjusts positions, timing or options by hand, with a play preview in the same tool so placed positions can be watched in motion. Making the user render or export just to see a change hides exactly the errors they are trying to fix.
+
+- Give every movable element start and end position controls, including secondary subjects, animals and props, not only the main character. A scene the user can place the hero in but not the bird, horse or falling object is half placed.
+
+- Keep one shared state when scenes or tabs must match. When the user sets zoom, pan or positions for one scene and expects the next scene or a merged tool to use the same framing, carry the identical values over instead of holding a separate zoom in each place. Two tools that each hold their own framing drift apart however carefully the user copies numbers between them.
+
+- Save hand placement automatically as the user works, and read the saved values back yourself when they say they are done instead of asking them to paste a configuration block back into chat.
 
 - Make the first paint show the subject itself, head and body included, never a loading message standing in for it. Preload or bake in the default subject and the assets its first view needs, lazy load only what later tabs or modes need, and remove duplicated embedded assets that inflate the first load. Measure the time until the subject is visible, not the time until the page shell appears.
 
@@ -41,6 +47,10 @@
 - Work every tab and mode yourself at the size the user will use, especially a newly added preview or movement tab. Confirm the subject actually moves there, because playback in one mode says nothing about a mode that opens blank or frozen.
 
 - Work the editing path the way the user will. Add, remove and reorder segments or items, switch subject or scene while an item is selected and then edit, and confirm the edit lands on the selected subject only.
+
+- Exercise the pointer interactions themselves, not only the buttons. Drag each subject, pan the background, move the zoom slider, use mouse drag or wheel zoom if the tool offers it, flip a subject left to right, and switch scenes from the dropdown if there is one. Confirm the subject actually moves, scales and flips with no jump, and when a drag zoom path is faulty, remove or disable that path and leave the working slider as the only zoom instead of shipping both.
+
+- Check a depth entrance in the play preview, where the figure grows along its path from far to near with real stepping motion rather than sliding at one size. Set zoom, pan and positions in one scene, switch scene or tab, and verify the identical values carried over where framing must match.
 
 - Save, reload and reopen the tool, then check the saved state and the user snapshot from the inventory are still intact. A save indicator is not proof the data persisted.
 

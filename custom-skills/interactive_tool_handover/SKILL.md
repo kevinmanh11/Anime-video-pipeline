@@ -22,11 +22,15 @@
 
 - Give every movable element start and end position controls, including secondary subjects, animals and props, not only the main character. A scene the user can place the hero in but not the bird, horse or falling object is half placed.
 
+- Make every visible image selectable and editable, including faded start and end markers, ghost poses and destination placeholders, in every scene. A marker the user can see but cannot click reads as a broken picture, and a full strength destination pose reads as a second person, so render markers visibly distinct and labelled as markers while keeping the same drag, scale, flip and pose controls as a solid subject, and confirm play shows one subject travelling between them.
+
+- Fit the whole tool inside one viewport in both dimensions. Scale the stage from the smaller of the available width and the height left after controls, because capping width alone still leaves a stage taller than the screen that forces scrolling to reach sliders.
+
 - Keep one shared state when scenes or tabs must match. When the user sets zoom, pan or positions for one scene and expects the next scene or a merged tool to use the same framing, carry the identical values over instead of holding a separate zoom in each place. Two tools that each hold their own framing drift apart however carefully the user copies numbers between them.
 
 - Save hand placement automatically as the user works, and read the saved values back yourself when they say they are done instead of asking them to paste a configuration block back into chat.
 
-- Make the first paint show the subject itself, head and body included, never a loading message standing in for it. Preload or bake in the default subject and the assets its first view needs, lazy load only what later tabs or modes need, and remove duplicated embedded assets that inflate the first load. Measure the time until the subject is visible, not the time until the page shell appears.
+- Make the first paint show the subject itself, head and body included, never a loading message standing in for it. Preload or bake in the default subject and the assets its first view needs, lazy load only what later tabs or modes need, and remove duplicated embedded assets that inflate the first load. Measure the time until the subject is visible, not the time until the page shell appears. A background that renders while heavy character layers are still loading is a failed first paint, so lighten, split or progressively load those layers until subjects appear with the scene on a cold throttled load.
 
 - Keep the controls the user asked for visible with plain labels and the defaults they set. Do not add headings, helper lines or extra buttons they asked to remove, and do not bury a basic option behind a tab they did not ask for.
 
@@ -52,11 +56,11 @@
 
 - Check a depth entrance in the play preview, where the figure grows along its path from far to near with real stepping motion rather than sliding at one size. Set zoom, pan and positions in one scene, switch scene or tab, and verify the identical values carried over where framing must match.
 
-- Save, reload and reopen the tool, then check the saved state and the user snapshot from the inventory are still intact. A save indicator is not proof the data persisted.
+- Save, reload and reopen the tool, then check the saved state and the user snapshot from the inventory are still intact. A save indicator is not proof the data persisted. Repeat that check in each delivery form separately, because saved state inside a hosted card and saved state in a standalone file live in different storage and one persisting says nothing about the other. State plainly which form you can read back yourself and which form keeps its state only on the user device.
 
 - Try the extremes the controls allow, such as smallest and largest scale, nearest and farthest position, and empty or single item states. Edge states are where labels overlap, values slide sideways and empty lists show a phantom item.
 
-- Check the layout at the real viewport, including a phone-sized one when the user works on a phone. Confirm there is no scrolling where none was wanted and no control is cut off or pushed below the fold.
+- Check the layout at the real viewport, including a phone-sized one when the user works on a phone. Confirm stage, controls and sliders are all visible together, with no scrolling where none was wanted and no control cut off or pushed below the fold.
 
 - Load the largest result the tool can show and confirm it does not overlap or cover the controls, with any spacing the user specified measured in the rendered layout. A result pane that covers the options only appears once real output is on screen, not in an empty tool.
 

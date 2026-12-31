@@ -1,0 +1,20 @@
+from PIL import Image, ImageDraw, ImageFilter
+import numpy as np
+src=Image.open('/home/hatch/workspace/proactivity/morning_20261231_v07_qc/final_frame.jpg').convert('RGB')
+mask=Image.new('L',src.size,0); d=ImageDraw.Draw(mask)
+d.polygon([(1180,600),(1335,605),(1452,652),(1455,708),(1395,708),(1320,675),(1240,655),(1175,640)],fill=255)
+mask=mask.filter(ImageFilter.GaussianBlur(6))
+patch=Image.new('RGB',src.size)
+region=src.crop((1500,455,1820,595)).resize((280,110))
+patch.paste(region,(1175,600))
+# low-frequency color match
+sa=np.asarray(src).astype(np.float32); pa=np.asarray(patch).astype(np.float32)
+sb=np.asarray(src.filter(ImageFilter.GaussianBlur(25))).astype(np.float32)
+pb=np.asarray(patch.filter(ImageFilter.GaussianBlur(25))).astype(np.float32)
+adj=np.clip(pa+(sb-pb),0,255).astype(np.uint8)
+out=Image.composite(Image.fromarray(adj),src,mask)
+out.save('/home/hatch/workspace/proactivity/morning_20261231_v07_qc/final_frame_fixed_test4.jpg',quality=95)
+a=src.crop((850,300,1750,1080)); b=out.crop((850,300,1750,1080))
+sheet=Image.new('RGB',(1800,780)); sheet.paste(a,(0,0)); sheet.paste(b,(900,0))
+sheet.save('/home/hatch/workspace/proactivity/morning_20261231_v07_qc/arm_fix_compare4.jpg',quality=92)
+print('ok')

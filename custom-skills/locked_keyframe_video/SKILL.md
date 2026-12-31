@@ -72,9 +72,15 @@
 
 - Keep a held prop in the same hand through locomotion, fighting and sheathing unless the choreography names a hand change as its own beat. When a character strikes or sheathes while holding a prop, use the other hand unless the beat says otherwise, and state the hand and its direction in the generation prompt for that beat.
 
-- Draw contact between two characters in one shared image, with both figures in the same pose space, so weapons or limbs actually meet. Compositing separately drawn fighters rarely lines up at the contact point. Solo locomotion and solo swings can stay as separate sheets at the locked angle, and opponents should counter with different moves rather than mirroring the same move at each other.
+- Translate anatomical left and right into screen side for every facing before generating, and put both in the prompt, such as the anatomical right arm on the left side of the picture. A bare instruction to use the right hand fails when the chest turns toward the viewer or the figure faces the opposite way, and the error survives a beauty check because the drawing still looks good. Check the prop hand by which side of the picture it is on against the ledger, for the empty arm as well as the prop arm. Mirroring a reference flips anatomical handedness, so a mirrored pose needs the upper body and prop hand redrawn, never a plain flip passed off as the same hand.
+
+- Draw contact between two characters in one shared image, with both figures in the same pose space, so weapons or limbs actually meet. Compositing separately drawn fighters rarely lines up at the contact point. Solo locomotion and solo swings can stay as separate sheets at the locked angle, and opponents should counter with different moves rather than mirroring the same move at each other. Pace the striking limb slowly enough for the contact to read, hold the actual collision for several frames, and sequence approach before exchange, so fighters first close the distance and only then trade blows that visibly meet instead of passing near each other.
 
 - Register positions across sheet boundaries before delivery. The last pose of one sheet and the first pose of the next must share the same foot anchor and figure height unless the beat moves them, and any jump in pixels at the seam gets fixed in the composite rather than explained. Measure the anchor and height on both sides of every seam.
+
+- Normalise figure size by body landmarks, never by tight cropping each drawing and equalising the crop heights. A pose where the weapon, skirt or hair fills more of the frame then shrinks the body itself, and a compact pose grows it, so height drifts pose to pose while every crop measures equal. Keep the original canvas registration and one uniform scale where the drawings share a canvas, or scale from head to foot and belt position against an upright reference, and verify body height in the opening scene as well as mid action.
+
+- Check that a pixel identical half does not freeze against a moving half. Legs cycling under a locked upper body, or a striking upper body over locked legs, reads as a cut out unless the locked half carries its own secondary motion such as bob, counter swing or cloth follow through, and the join between halves needs its seam inspected at full size for key colour fringe where the two drawings meet.
 
 - Choreograph retreat and re-engagement as travel, not as a cut or a turn. After an exchange, each character glides back in opposite directions while keeping gaze on the opponent, then glides back in, with no scene cut and no turned away facing. Flip an existing retreat pose when the direction is wrong instead of redrawing a figure that looks away.
 
@@ -132,9 +138,11 @@
 
 - Re-render only the failing segment from corrected locks when a join or end frame breaks an invariant. Keep the segments that already pass, and retake independent scenes separately instead of chaining a retake through its neighbours.
 
-## Deliver each clip with its specs
+## Deliver clips and image sets with their specs
 
 - Show or download each finished scene as it lands when the user asked to see scenes as they finish, instead of holding everything for one batch at the end.
+
+- Size image set archives by measured megabytes, not by picture count. Splitting evenly by count still ships archives too large to finish downloading when each full size image is heavy, and the smallest last archive arriving proves nothing about the rest. Weigh each archive before posting, split or convert to a lighter format at the same dimensions and file names until every archive sits under the size the user can actually download, verify each archive listing, and never redraw finished pictures to fix a packaging problem.
 
 - Report the fps, seed, resolution and render time with every clip you deliver, plus the per-scene and total render time for a multi-scene set, retake count and time, total machine time and seconds of finished video kept. A clip delivered without its specs cannot be reproduced, compared or retaken on purpose, and cost per usable second, not the fastest single render, is what decides whether a route can carry production.
 

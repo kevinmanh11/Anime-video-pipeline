@@ -86,3 +86,6 @@ Tiếng đặt theo mốc frame bản cuối, làm lại khi đổi nhịp (mố
 - Kiểm năm lỗi kinh điển: cảnh nghiêng; hướng chạy sai; lùi cùng hướng/ánh nhìn quay đi; tay kiếm nhảy bên/đấm bằng tay cầm kiếm; thắng quay mặt ra khoảng trống thay vì người thua.
 - Luôn báo **fps, seed (hoặc "không seed"), độ phân giải, thời gian dựng, tổng thời gian từ ra lệnh gồm sinh ảnh**.
 - Gói ảnh: cân thật, mỗi gói dưới ~6 MB (WEBP 95, cùng kích thước/tên, phẳng gốc zip); chia/đổi định dạng thay vì vẽ lại. Kiểm giải nén thật + mở đầu không cache đúng dạng người dùng dùng trước khi giao.
+
+## Luật 24 frame mỗi động tác (Steven nâng 8→12→24 tối 2026-12-31)
+Mọi động tác đều cần ít nhất **24 tranh trung gian vẽ thật** (sheet 6×4 phông xanh 0,177,64, mỗi ô một vị trí trung gian thật, cùng cỡ/cùng đường đất): chạy, giảm tốc, đứng dậy, ngồi, nhảy chém, đâm, lao, ngã, lướt... Không thay bằng hòa mờ/warp biến dạng khi đã có đường vẽ sheet; warp chỉ là dự phòng và phải báo rõ. Chuyển giữa hai động tác cũng là một động tác, cần sheet nối riêng (ví dụ chạy→đứng, đứng→ngồi) để liền mạch không cắt.

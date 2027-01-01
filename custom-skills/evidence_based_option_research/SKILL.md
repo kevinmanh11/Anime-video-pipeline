@@ -80,6 +80,8 @@
 
 - Keep a research report the user will act on later in a file with sources and dates, and update that file when a correction lands so the old claim does not resurface from it.
 
+- State the provenance of any skill, package or tool you hand over in the delivery message itself, before the user has to ask. Say whether you wrote it here, adapted it from a named repository, or downloaded it unchanged, what you actually ran or tested and what remains untested, and any licence or credit the source requires. A package presented without provenance reads as found on the internet even when it was built in the session, and the reverse mistake credits outside work as your own.
+
 ## Available connectors
 
 - Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.

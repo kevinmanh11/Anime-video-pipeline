@@ -36,6 +36,8 @@
 
 - Never rerun a recipe that already failed unchanged at higher volume, with more seeds or scenes, and call it a fix. Change the cause or the structure, such as locks, model, resolution or scene split, or stop and report the ceiling with the evidence.
 
+- Pick the hardest representative action for a timed gate test, such as a jump, turn or full swing, never an easy standing or guard pose that flatters the route. Time the test from the request to the delivered clip, including guide preparation, drawing, cutting, measuring and packaging, and report the drawing time separately from that total. A route whose drawing step takes seconds can still take minutes end to end, and the overhead is usually the part that can be cut by preparing guides ahead, drawing in parallel and scripting the post steps.
+
 ## Probe an intermittent video tool before fanning out
 
 - Render one scene first when the video tool has been region blocked or intermittent before, even if it worked earlier the same day. Fan out to parallel scenes only after that first render actually returns a clip, because availability can flip between sessions and parallel calls then all fail the same way.
@@ -46,11 +48,17 @@
 
 ## Build a pose chain over a locked background
 
-- Generate one empty locked background and the character poses separately on a plain key colour, then cut the poses out and composite them over the background. Cut by the fixed sheet grid when automatic segmentation merges touching hair, clothing or neighbouring figures, and inspect the cut edges at full size for colour fringe before compositing.
+- Generate one empty locked background and the character poses separately on a plain key colour, then cut the poses out and composite them over the background. Inspect the cut edges at full size for colour fringe before compositing, especially where automatic segmentation can merge touching hair, clothing or neighbouring figures.
 
 - Check that the poses in a sheet actually differ where the action needs it before building. Near identical walk poses with unreadable legs produce gliding with a bob, however smooth the composite is, and details such as footwear can drift from the reference across a sheet.
 
 - Plan the choreography as one sequential chain of distinct poses and count the pose uses against the duration before generating. Reuse a pose only where repetition is natural, such as a walk cycle or a mirrored turn, and generate more sheets rather than looping a small set through a long clip.
+
+- Draw the intermediate frames on a motion guide whenever smoothness matters, such as guide frames rendered from a motion clip the user supplied, with the model only painting the character surface over the guide pose. Free drawn rows and sheets each place the figure independently, so position, scale and limb arcs drift inside a row and break hardest at row and sheet boundaries, and more frames of that drift still judder. Budget enough real drawn intermediate frames for each action and for the transition into the next action, since a crossfade or warp between distant poses is a fallback that ghosts, not a substitute for drawn spacing.
+
+- Measure smoothness before delivery instead of judging by frame count. Compute the overlap between adjacent frame silhouettes and the jump of the body centre between neighbours, and report the lowest and median overlap with the frame numbers of the breaks. A low overlap at a fast strike can be correct spacing, so chase even spacing and stable registration rather than a fixed high overlap on every pair, and add drawn frames only in the segment that breaks. Recentring by the whole silhouette lets a weapon drag the body, so anchor on the body centre and keep the planned travel arc.
+
+- Cut sheets on the fixed grid and keep the original canvas coordinates of every pose. An extractor that fits each pose to its cell rescales wide poses down and compact poses up, which destroys film registration even when it suits a game atlas. Keep guide marks and signal colours clear of the key colour, such as magenta marks on a green key or a magenta key under blue marks, or the marks cannot be separated from the background afterwards.
 
 - Plan the blocking path across the whole scene before compositing, with waypoints in the foreground and background and on both sides. Scale the figure by depth, flip it to face its travel direction, and keep enough margin that hair and sleeves are not clipped at the frame edges. A character performing in the centre of the scene for the whole clip is a blocking failure even when every pose is good, so verify positions on a timestamped contact sheet.
 
@@ -98,7 +106,7 @@
 
 - State the preserve list and that frame's allowed changes in every edit prompt. Name the counts and features that must survive, and forbid scale growth, duplicated props and new subjects when those are not allowed changes.
 
-- Build intermediate frames sequentially, each from the frame before it, rather than generating all of them independently from the first frame. Independent generations drift apart and the drift compounds toward the end of the sequence.
+- Build intermediate frames sequentially, each from the frame before it, rather than generating all of them independently from the first frame, unless a motion guide already locks the spacing of every frame. Independent generations drift apart and the drift compounds toward the end of the sequence.
 
 - Change one thing per edit when a frame needs several changes. Verify that change landed before asking for the next one, so a failed edit is caught while it is still the only difference.
 
@@ -113,6 +121,8 @@
 - Check the requested change actually happened and reads clearly at full size, such as a turn in the stated direction, a new position or an added action. If the frame looks unchanged or the change is ambiguous, regenerate it instead of presenting it as done.
 
 - Reject and regenerate any frame that breaks an invariant, even when it looks good on its own. One drifting lock forces the video model to morph between two different scenes.
+
+- Treat a request to make frames sharper or clearer for video as a request to redraw every frame at higher resolution, not as a sharpening pass over small frames, and keep source frame size separate from output size. A modest output such as 720p still needs source frames large enough that the figure fills its share of the frame without upscaling. Redrawing each frame alone at maximum resolution breaks registration again, because every generation places and scales the figure afresh, so redraw several poses together on one sheet at the locked canvas and anchor, or lock each frame to its guide, then remeasure adjacent overlap against the approved pose pass before delivering.
 
 - Report what changed and what you verified stayed the same when you show the frames. Name any remaining flaw plainly instead of letting the user find it.
 

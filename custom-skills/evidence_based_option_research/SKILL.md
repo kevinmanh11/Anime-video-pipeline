@@ -82,6 +82,8 @@
 
 - State the provenance of any skill, package or tool you hand over in the delivery message itself, before the user has to ask. Say whether you wrote it here, adapted it from a named repository, or downloaded it unchanged, what you actually ran or tested and what remains untested, and any licence or credit the source requires. A package presented without provenance reads as found on the internet even when it was built in the session, and the reverse mistake credits outside work as your own.
 
+- Name the skills or methods governing a substantial piece of work when you report it, and state any deviation from a standing method or preferred source unprompted, with the reason, instead of waiting for the user to ask which method was used or why their preferred source was set aside.
+
 ## Available connectors
 
 - Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
